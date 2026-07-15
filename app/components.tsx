@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   ArrowRight,
   AtSign,
@@ -272,6 +272,7 @@ export function HeroSpotlight() {
             {Array.from({ length: 18 }).map((_, index) => (
               <span
                 className={index === 5 || index === 13 ? "danger" : index % 4 === 0 ? "watch" : "clear"}
+                style={{ "--i": index } as CSSProperties}
                 key={index}
               />
             ))}
@@ -308,14 +309,6 @@ export function Hero() {
           ReckVisor unifies inventory, incidents, capacity, customers, power, and cooling
           for infrastructure teams operating high-density AI environments.
         </p>
-        <div className="hero-actions">
-          <Link className="button" href="/demo">
-            Request demo <ArrowRight size={18} />
-          </Link>
-          <Link className="button button-ghost" href="/products/capacity">
-            See capacity layer
-          </Link>
-        </div>
         <div className="hero-proof">
           <Shield size={18} />
           <span>Built from Poland for EU-grade reliability, auditability, and infrastructure rigor.</span>
@@ -337,8 +330,8 @@ export function OperationsVisual() {
         <strong>Warsaw DC-1</strong>
       </div>
       <div className="ops-grid">
-        {stats.map((item) => (
-          <div className="metric-tile" key={item.label}>
+        {stats.map((item, index) => (
+          <div className={`metric-tile metric-tile-${index + 1}`} key={item.label}>
             <strong>{item.value}</strong>
             <span>{item.label}</span>
           </div>
@@ -405,10 +398,23 @@ export function ProductOverview() {
           const Icon = product.icon;
           return (
             <Link href={product.href} className="product-card" key={product.slug}>
-              <Icon size={22} />
-              <h3>ReckVisor {product.name}</h3>
-              <p>{product.description}</p>
-              <span>
+              <div className={`product-card-visual product-card-visual-${product.slug}`}>
+                {product.slug === "inventory" ? (
+                  <div className="inventory-mini-rack" aria-hidden="true">
+                    {Array.from({ length: 15 }).map((_, index) => (
+                      <span key={index} />
+                    ))}
+                  </div>
+                ) : (
+                  <img src={`/reckvisor-illustrations/${product.slug}.svg`} alt="" />
+                )}
+              </div>
+              <div className="product-card-body">
+                <Icon size={22} />
+                <h3>ReckVisor {product.name}</h3>
+                <p>{product.description}</p>
+              </div>
+              <span className="product-card-link">
                 Explore module <ArrowRight size={16} />
               </span>
             </Link>
@@ -427,10 +433,15 @@ export function FeatureGrid() {
         <h2>Purpose-built for the hard parts of AI data center ops.</h2>
       </div>
       <div className="feature-grid">
-        {featureCards.map((feature) => {
+        {featureCards.map((feature, index) => {
           const Icon = feature.icon;
           return (
-            <article className="feature-card" key={feature.title}>
+            <article className={`feature-card feature-card-${index + 1}`} key={feature.title}>
+              <div className="feature-visual" aria-hidden="true">
+                {Array.from({ length: 9 }).map((_, visualIndex) => (
+                  <span key={visualIndex} />
+                ))}
+              </div>
               <Icon size={22} />
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
@@ -461,10 +472,16 @@ export function WorkflowSection() {
         </div>
       </div>
       <div className="timeline-card">
-        {timeline.map(([time, event]) => (
-          <div className="timeline-item" key={time}>
+        {timeline.map(([time, event], index) => (
+          <div
+            className="timeline-item"
+            key={time}
+            style={{ "--chars": event.length, "--i": index } as CSSProperties}
+          >
             <strong>{time}</strong>
-            <span>{event}</span>
+            <span>
+              <span className="typewriter-line">{event}</span>
+            </span>
           </div>
         ))}
       </div>
