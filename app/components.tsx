@@ -194,6 +194,7 @@ function FooterColumn({
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <Navbar />
       <main>{children}</main>
       <Footer />
