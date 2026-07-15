@@ -23,6 +23,7 @@
   --color-primary: #CFE8D8;
   --color-accent: #D8E7FF;
   --color-tertiary: #E6D7FF;
+  --color-cta: #E6D7FF;
   --color-danger: #F5D7C4;
   --color-warning: #F5D7C4;
   --color-premium: #D6C7A1;
@@ -234,10 +235,10 @@ main {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid var(--color-primary);
+  border: 1px solid var(--color-cta);
   border-radius: 6px;
   padding: 0 20px;
-  background: var(--color-primary);
+  background: var(--color-cta);
   color: var(--color-bg);
   font-weight: 700;
   font-size: 14px;
@@ -246,7 +247,7 @@ main {
 
 .button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 48px rgba(207, 232, 216, 0.2);
+  box-shadow: 0 16px 48px rgba(230, 215, 255, 0.22);
 }
 
 .button-small {
