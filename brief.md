@@ -172,13 +172,70 @@ Why:
 
 ### Palette Direction
 
-Base:
+Palette Maker direction:
 
-- Near-black / graphite background
-- Warm off-white text
-- Electric lime or volt green accent for live infrastructure state
-- Ice blue accent for cooling / telemetry
-- Controlled red-orange for risk / incident states
+The color system should feel premium, European, technical, and slightly
+editorial. Use pastel infrastructure colors instead of harsh neon. The palette
+should support dark surfaces, refined data UI, and calm incident states.
+
+Primary palette:
+
+| Token | Hex | Usage |
+| --- | --- | --- |
+| `--rv-ink` | `#0B0D0B` | Main background, deepest panels, nav glass |
+| `--rv-graphite` | `#161912` | Elevated dark surface, product UI panels |
+| `--rv-parchment` | `#F4EFE3` | Primary text, light cards, premium contrast blocks |
+| `--rv-sage-mist` | `#CFE8D8` | Primary pastel accent, success, healthy infrastructure |
+| `--rv-frost-blue` | `#D8E7FF` | Cooling, telemetry, neutral technical highlight |
+| `--rv-lilac-haze` | `#E6D7FF` | Secondary accent, AI/model workload context, never dominant |
+| `--rv-clay` | `#F5D7C4` | Incident warmth, warning backgrounds, human/customer impact |
+| `--rv-lichen` | `#B9C7A5` | Muted operations accent, borders, secondary pills |
+| `--rv-steel-sage` | `#6E7F72` | Muted text on light surfaces, secondary icons |
+| `--rv-brass` | `#D6C7A1` | Premium highlight, charts, enterprise trust details |
+
+Semantic tokens:
+
+| Token | Hex | Usage |
+| --- | --- | --- |
+| `--color-bg` | `#0B0D0B` | Page background |
+| `--color-surface` | `#161912` | Cards, nav, dark panels |
+| `--color-surface-soft` | `#1E2219` | Hover surface and nested product UI |
+| `--color-text` | `#F4EFE3` | Primary text on dark |
+| `--color-text-muted` | `#B9C7A5` | Secondary text on dark |
+| `--color-text-soft` | `#8E9786` | Tertiary captions |
+| `--color-primary` | `#CFE8D8` | Main CTA, active state, healthy status |
+| `--color-secondary` | `#D8E7FF` | Telemetry/cooling accents |
+| `--color-tertiary` | `#E6D7FF` | AI workload accents, small tags only |
+| `--color-warning` | `#F5D7C4` | Incident/warning states |
+| `--color-premium` | `#D6C7A1` | Fine-line premium detail |
+| `--color-border` | `rgba(244, 239, 227, 0.14)` | Default dark border |
+| `--color-border-strong` | `rgba(244, 239, 227, 0.24)` | Hover/active border |
+
+Palette usage ratios:
+
+- 68% dark ink/graphite surfaces.
+- 18% warm parchment text and light contrast sections.
+- 8% sage/frost blue product and CTA accents.
+- 4% brass/lilac refinement details.
+- 2% clay warning states.
+
+Light sections:
+
+- Use parchment backgrounds sparingly for pricing, customer impact, or company
+  credibility sections.
+- On parchment, text should use ink `#0B0D0B`; muted copy should use steel sage
+  `#6E7F72`.
+- Never turn the whole site beige. Light sections should feel intentional and
+  rare.
+
+Chart and status colors:
+
+- Healthy: `#CFE8D8`
+- Cooling / telemetry: `#D8E7FF`
+- AI workload: `#E6D7FF`
+- Capacity watch: `#D6C7A1`
+- Incident: `#F5D7C4`
+- Offline / inactive: `rgba(244, 239, 227, 0.28)`
 
 Avoid:
 
@@ -193,8 +250,9 @@ Avoid:
 Use exactly two Google Fonts:
 
 1. Heading font:
-   - Editorial or technical mono/serif option.
-   - Should feel precise and premium.
+   - Classic, elegant, and slightly technical.
+   - Avoid heavy, bulky, extra-bold headline styles.
+   - Use regular to medium weights only.
 
 2. Body font:
    - Clean modern sans.
@@ -202,8 +260,309 @@ Use exactly two Google Fonts:
 
 Recommended pairing:
 
-- Heading: IBM Plex Mono or Space Grotesk
-- Body: Instrument Sans or Inter
+- Heading: `IBM Plex Sans Condensed`
+- Body: `Instrument Sans`
+
+Rationale:
+
+IBM Plex Sans Condensed gives the site an engineered, editorial, European
+infrastructure feel without becoming loud or blocky. Instrument Sans keeps
+product UI, forms, and longer copy clean and readable.
+
+Font rules:
+
+- Never use weights above 600.
+- Prefer 400 or 500 for headlines.
+- Do not use negative letter spacing.
+- Do not scale font size with viewport width in CSS.
+- Avoid all-caps for long labels. Use all-caps only for tiny eyebrows.
+- Use generous line-height for body copy and compact line-height for headlines.
+
+### Typography Scale
+
+Desktop type scale:
+
+| Style | Font | Size | Line height | Weight | Usage |
+| --- | --- | ---: | ---: | ---: | --- |
+| Display | IBM Plex Sans Condensed | 76px | 0.98 | 400 | Homepage hero only |
+| H1 | IBM Plex Sans Condensed | 64px | 1.02 | 400 | Page heroes |
+| H2 | IBM Plex Sans Condensed | 44px | 1.08 | 400 | Major sections |
+| H3 | IBM Plex Sans Condensed | 28px | 1.16 | 500 | Product cards, subsection heads |
+| H4 | Instrument Sans | 20px | 1.35 | 600 | Feature titles, form panels |
+| Body Large | Instrument Sans | 20px | 1.65 | 400 | Hero supporting copy |
+| Body | Instrument Sans | 16px | 1.65 | 400 | Main paragraphs |
+| Body Small | Instrument Sans | 14px | 1.55 | 400 | Cards, footer, UI explanations |
+| Caption | Instrument Sans | 12px | 1.45 | 500 | Tables, metadata, helper text |
+| Eyebrow | IBM Plex Sans Condensed | 12px | 1.2 | 500 | Section labels |
+| Button | Instrument Sans | 14px | 1 | 600 | CTAs and nav actions |
+| UI Label | IBM Plex Sans Condensed | 13px | 1.35 | 500 | Product metrics and rack labels |
+
+Tablet type scale:
+
+| Style | Size | Line height |
+| --- | ---: | ---: |
+| Display | 58px | 1.02 |
+| H1 | 52px | 1.04 |
+| H2 | 38px | 1.12 |
+| H3 | 24px | 1.2 |
+| Body Large | 18px | 1.65 |
+| Body | 16px | 1.65 |
+
+Mobile type scale:
+
+| Style | Size | Line height |
+| --- | ---: | ---: |
+| Display | 44px | 1.04 |
+| H1 | 40px | 1.06 |
+| H2 | 32px | 1.12 |
+| H3 | 22px | 1.2 |
+| Body Large | 17px | 1.62 |
+| Body | 16px | 1.62 |
+| Caption | 12px | 1.45 |
+
+Text style details:
+
+- Hero headline max width: 900px.
+- H1 max width: 860px.
+- H2 max width: 760px.
+- Paragraph max width: 680px.
+- Long-form body max width: 720px.
+- Eyebrows should use muted pastel color, not aggressive neon.
+- Headline color on dark: parchment `#F4EFE3`.
+- Body color on dark: lichen `#B9C7A5`.
+- Headline color on light: ink `#0B0D0B`.
+- Body color on light: steel sage `#6E7F72`.
+
+### Spacing And Layout System
+
+Base spacing scale:
+
+Use only:
+
+- 4px
+- 8px
+- 16px
+- 24px
+- 32px
+- 48px
+- 64px
+- 96px
+- 128px
+
+Page layout:
+
+- Max page width: 1240px.
+- Wide editorial sections may use 1440px max width only when product visuals
+  need extra room.
+- Desktop page side margin: 48px minimum.
+- Tablet side margin: 32px.
+- Mobile side margin: 20px.
+- Section vertical padding desktop: 96px.
+- Hero top padding desktop: 160px.
+- Hero bottom padding desktop: 96px.
+- Product page hero padding: 144px top, 96px bottom.
+- Footer padding: 64px top, 32px bottom.
+
+Grid system:
+
+- Desktop: 12-column grid, 24px gutters.
+- Tablet: 8-column grid, 24px gutters.
+- Mobile: 4-column grid, 16px gutters.
+- Product cards: 3 columns desktop, 2 tablet, 1 mobile.
+- Feature cards: 3 columns desktop, 2 tablet, 1 mobile.
+- Product UI hero: 7 columns copy / 5 columns visual on desktop.
+- Dense dashboard sections: 5 columns navigation/context / 7 columns UI visual.
+
+Section rhythm:
+
+- Eyebrow to heading: 16px.
+- Heading to paragraph: 24px.
+- Section heading to content grid: 48px.
+- Card internal padding: 24px.
+- Large feature/card internal padding: 32px.
+- Form row gap: 16px.
+- Product UI table row height: 48px minimum.
+- CTA group gap: 16px.
+
+### Component Design Rules
+
+Navbar:
+
+- Transparent/glass on first viewport.
+- Height: 64px desktop.
+- Inner padding: 8px.
+- Border radius: 8px.
+- Background: rgba ink with blur.
+- Dropdowns should be dark, compact, and information-rich.
+- Product dropdown must expose Inventory, Incidents, Capacity, Platform.
+- Solutions dropdown must expose GPU Clouds, AI Labs, Colocation, Enterprise.
+- Avoid oversized nav typography.
+
+Buttons:
+
+- Border radius: 6px.
+- Primary button height: 48px desktop, 44px mobile.
+- Secondary button height: 48px.
+- Button padding: 20px horizontal desktop, 16px mobile.
+- Primary background: sage mist.
+- Primary text: ink.
+- Secondary background: transparent/dark surface.
+- Secondary border: parchment alpha.
+- Hover: 1px upward movement, border brightening, subtle shadow.
+- Do not use pill-shaped buttons.
+
+Cards:
+
+- Border radius: 8px maximum.
+- Border: `rgba(244, 239, 227, 0.14)`.
+- Background: graphite with subtle parchment tint.
+- Card padding: 24px or 32px.
+- No cards inside cards unless representing product UI panels.
+- Hover states should be subtle: border brightening, 2px lift, no dramatic glow.
+
+Product UI visuals:
+
+- Must look like real infrastructure software, not abstract decoration.
+- Use tables, rack maps, timeline states, capacity bars, small charts, and
+  status chips.
+- Use compact typography and realistic data labels.
+- UI panels should have fixed dimensions and stable rows so hover states do not
+  shift layout.
+- Important visible fields:
+  - Rack ID
+  - Site
+  - Power draw
+  - Cooling zone
+  - Customer
+  - Incident state
+  - Capacity margin
+  - Owner
+  - Last updated
+
+Forms:
+
+- Inputs height: 48px.
+- Textarea minimum height: 128px.
+- Border radius: 6px.
+- Labels: 14px / 600.
+- Helper text: 12px muted.
+- Focus state: sage mist border with no heavy glow.
+- Demo form should feel enterprise-ready, not newsletter-like.
+
+Tables:
+
+- Header height: 44px.
+- Row height: 48px.
+- Font size: 13px.
+- Header text: 12px, medium, muted pastel.
+- Use quiet row dividers.
+- Status chips: 24px height, 6px radius.
+
+Footer:
+
+- Must feel designed, not dumped.
+- Top border with premium brass or parchment alpha.
+- 5-column desktop layout:
+  1. Brand
+  2. Product
+  3. Solutions
+  4. Company
+  5. Contact/legal
+- Footer text size: 14px.
+- Footer links line height: 1.6.
+- Include Warsaw/Poland contact detail.
+
+### Imagery And Visual Language
+
+Preferred:
+
+- Product UI mockups built from real-looking operational data.
+- Rack/grid diagrams as UI, not decorative SVG illustrations.
+- Technical maps, timelines, capacity models, and dashboard panels.
+- Subtle line-work inspired by data center floor plans.
+- Pastel status colors against dark graphite.
+
+Avoid:
+
+- Stock server rack photos unless high quality and used sparingly.
+- Abstract AI waves, glowing orbs, or purple gradients.
+- 3D objects that do not explain the product.
+- Huge fake screenshots with unreadable text.
+
+### Motion And Interaction
+
+Motion should feel controlled and operational.
+
+Allowed:
+
+- Dropdown fade/slide: 160ms.
+- Button hover lift: 160ms.
+- Card hover lift: 160ms.
+- Marquee only for neutral category labels, not fake customer logos.
+- Product UI timeline pulse: slow, subtle, optional.
+- Section entrance: opacity and 8px upward motion, 280ms.
+
+Avoid:
+
+- Bouncy easing.
+- Large parallax.
+- Constant glowing animation.
+- Motion that distracts from the infrastructure content.
+
+Easing:
+
+- Standard: cubic-bezier(0.22, 1, 0.36, 1)
+- Quick UI: ease-out
+
+### Responsive Rules
+
+Desktop first, but mobile must not break.
+
+Desktop:
+
+- Hero should show copy and product visual side by side.
+- Section content should breathe with strong whitespace.
+- Product UI visual must be readable.
+
+Tablet:
+
+- Hero can remain two-column if width allows; otherwise stack.
+- Product cards become 2 columns.
+- Nav may collapse earlier than usual to avoid cramped text.
+
+Mobile:
+
+- Hero stacks copy above product visual.
+- H1 should not exceed 44px.
+- Product UI tables should become two-column key/value rows or horizontally
+  scroll inside the product panel.
+- Buttons stack only when needed.
+- No text should overflow buttons, cards, nav, or product UI cells.
+
+### Accessibility And Contrast
+
+- Body text on dark must meet WCAG AA.
+- Small pastel labels must not sit on low-contrast dark surfaces without
+  enough brightness.
+- Interactive elements need visible focus states.
+- Do not rely on color alone for incident/healthy states; pair color with text.
+- Form labels must remain visible and explicit.
+- Nav dropdowns must be keyboard reachable.
+
+### Design Quality Checklist
+
+Before implementation is considered design-ready:
+
+- Typography feels classic and restrained, not bulky.
+- H1/H2 are not extra-bold.
+- Palette uses pastel infrastructure colors in a disciplined way.
+- Hero immediately communicates AI infrastructure data center ops.
+- Product UI visuals are realistic and readable.
+- Section spacing follows the defined scale.
+- No fake customer proof is used.
+- No generic AI gradients, blobs, or stock-template artifacts appear.
+- Footer, forms, nav, and product pages feel intentionally designed.
+- Desktop layout would feel credible to a GPU cloud or colocation buyer.
 
 ## 7. Website Architecture
 
@@ -582,4 +941,3 @@ Recommended workflow:
 4. Replace any questionable fake proof with safer, credible market language.
 5. Run QA.
 6. Deploy revised version.
-
