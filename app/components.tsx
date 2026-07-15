@@ -7,10 +7,14 @@ import {
   ChevronDown,
   Circle,
   GitBranch,
+  Gauge,
   Menu,
   Play,
+  Server,
   Shield,
+  Snowflake,
   Video,
+  Zap,
 } from "lucide-react";
 import {
   faqs,
@@ -194,6 +198,102 @@ export function PageShell({ children }: { children: ReactNode }) {
       <main>{children}</main>
       <Footer />
     </>
+  );
+}
+
+export function HeroSpotlight() {
+  const healthRows = [
+    ["A17", "38.4 kW", "42.3 C", "Customer A"],
+    ["B04", "22.1 kW", "31.8 C", "Internal lab"],
+    ["C12", "11.8 kW", "33.2 C", "Shared fabric"],
+  ];
+
+  return (
+    <section className="hero-spotlight" aria-label="ReckVisor platform introduction">
+      <div className="spotlight-grid" aria-hidden="true">
+        {Array.from({ length: 64 }).map((_, index) => (
+          <span
+            className={
+              index === 18 || index === 37 ? "rack-cell rack-cell-hot" : index % 7 === 0 ? "rack-cell rack-cell-watch" : "rack-cell"
+            }
+            key={index}
+          />
+        ))}
+      </div>
+      <div className="spotlight-copy">
+        <p className="eyebrow">ReckVisor command layer</p>
+        <h1>AI data center operations, visible from rack to revenue.</h1>
+        <p className="hero-lede">
+          A premium operating system for teams running GPU clouds, AI labs, colocation
+          estates, and enterprise AI infrastructure under real power, cooling, customer,
+          and capacity constraints.
+        </p>
+        <div className="hero-actions">
+          <Link className="button" href="/demo">
+            Request demo <ArrowRight size={18} />
+          </Link>
+          <Link className="button button-ghost" href="/#platform">
+            Explore platform
+          </Link>
+        </div>
+      </div>
+      <div className="spotlight-console" aria-label="Live AI data center command preview">
+        <div className="console-header">
+          <div>
+            <span className="dot" />
+            EU GPU estate live
+          </div>
+          <strong>03 sites / 418 racks</strong>
+        </div>
+        <div className="console-metrics">
+          <article>
+            <Server size={18} />
+            <strong>12,480</strong>
+            <span>GPUs tracked</span>
+          </article>
+          <article>
+            <Zap size={18} />
+            <strong>18.7 MW</strong>
+            <span>modeled power</span>
+          </article>
+          <article>
+            <Snowflake size={18} />
+            <strong>94%</strong>
+            <span>thermal margin</span>
+          </article>
+        </div>
+        <div className="console-floor">
+          <div className="floor-label">
+            <Gauge size={16} />
+            Rack health by customer impact
+          </div>
+          <div className="floor-bars">
+            {Array.from({ length: 18 }).map((_, index) => (
+              <span
+                className={index === 5 || index === 13 ? "danger" : index % 4 === 0 ? "watch" : "clear"}
+                key={index}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="console-table">
+          {healthRows.map(([rack, power, temp, owner]) => (
+            <div key={rack}>
+              <strong>{rack}</strong>
+              <span>{power}</span>
+              <span>{temp}</span>
+              <span>{owner}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="spotlight-strip" aria-label="Core ReckVisor modules">
+        <span>Inventory source of truth</span>
+        <span>Incident blast radius</span>
+        <span>Capacity planning</span>
+        <span>Power and cooling context</span>
+      </div>
+    </section>
   );
 }
 

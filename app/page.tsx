@@ -4,6 +4,7 @@ import {
   FAQSection,
   FeatureGrid,
   Hero,
+  HeroSpotlight,
   PageShell,
   PricingSection,
   ProductOverview,
@@ -17,6 +18,7 @@ import {
 export default function Home() {
   return (
     <PageShell>
+      <HeroSpotlight />
       <Hero />
       <TrustedBy />
       <ProductOverview />
