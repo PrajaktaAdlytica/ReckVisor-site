@@ -442,7 +442,7 @@ export function FeatureGrid() {
                   <span key={visualIndex} />
                 ))}
               </div>
-              <Icon size={22} />
+              <Icon size={36} strokeWidth={1.6} />
               <h3>{feature.title}</h3>
               <p>{feature.body}</p>
             </article>

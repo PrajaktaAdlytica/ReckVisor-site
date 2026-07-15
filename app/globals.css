@@ -1102,7 +1102,7 @@ h3 {
   position: sticky;
   top: 112px;
   min-height: min(620px, calc(100vh - 156px));
-  padding: clamp(32px, 4vw, 56px);
+  padding: clamp(40px, 4.8vw, 64px);
   margin: 0 auto 42vh;
   overflow: hidden;
   text-align: left;
@@ -1168,21 +1168,21 @@ h3 {
 }
 
 .feature-visual {
-  min-height: 230px;
-  margin: -8px -8px 36px;
+  min-height: 250px;
+  margin: -12px -12px 46px;
   border: 1px solid color-mix(in srgb, var(--feature-accent, var(--color-primary)) 30%, var(--rv-parchment) 8%);
   border-radius: 6px;
-  padding: 16px;
+  padding: 20px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 10px;
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--feature-accent, var(--color-primary)) 18%, var(--feature-visual-bg)) 0%, var(--feature-visual-bg) 62%),
     var(--feature-visual-bg);
 }
 
 .feature-visual span {
-  min-height: 24px;
+  min-height: 30px;
   border: 1px solid color-mix(in srgb, var(--feature-accent, var(--color-primary)) 38%, var(--rv-steel-sage) 62%);
   border-radius: 4px;
   background:
@@ -1191,9 +1191,34 @@ h3 {
 
 .feature-card:nth-child(2n) .feature-visual span:nth-child(3n),
 .feature-card:nth-child(2n + 1) .feature-visual span:nth-child(4n) {
-  min-height: 74px;
+  min-height: 86px;
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--feature-accent, var(--color-primary)) 46%, var(--feature-visual-bg) 54%), color-mix(in srgb, var(--rv-ink) 56%, var(--feature-visual-bg) 44%));
+}
+
+.feature-card > svg {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 26px;
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--feature-accent, var(--color-primary)) 42%, var(--rv-parchment) 10%);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--feature-accent, var(--color-primary)) 14%, var(--feature-bg) 86%);
+  color: color-mix(in srgb, var(--feature-accent, var(--color-primary)) 82%, var(--rv-parchment) 18%);
+}
+
+.feature-card h3 {
+  max-width: 720px;
+  margin-bottom: 18px;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.12;
+}
+
+.feature-card p {
+  max-width: 900px;
+  margin-bottom: 0;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.68;
 }
 
 .workflow-section,
