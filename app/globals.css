@@ -166,17 +166,20 @@ section {
 }
 
 .nav-shell {
-  width: min(1240px, 100%);
+  width: min(1280px, 100%);
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   border: 1px solid rgba(244, 239, 227, 0.14);
-  background: rgba(11, 13, 11, 0.62);
+  background:
+    linear-gradient(180deg, rgba(244, 239, 227, 0.055), rgba(244, 239, 227, 0.015)),
+    rgba(11, 13, 11, 0.72);
   backdrop-filter: blur(24px);
   border-radius: var(--radius);
-  padding: 8px;
+  padding: 10px;
+  box-shadow: 0 18px 64px rgba(0, 0, 0, 0.28);
 }
 
 .logo {
@@ -217,7 +220,7 @@ section {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .nav-links a,
@@ -234,7 +237,7 @@ section {
   padding: 0 12px;
   font-size: 14px;
   cursor: pointer;
-  transition: color 160ms ease, background 160ms ease;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
 .nav-links a:hover,
@@ -242,6 +245,7 @@ section {
 .text-link:hover {
   color: var(--color-text);
   background: rgba(244, 239, 227, 0.08);
+  transform: translateY(-1px);
 }
 
 .nav-item {
@@ -278,6 +282,12 @@ section {
   align-items: start;
   padding: 16px;
   border-radius: 6px;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.dropdown-card:hover {
+  background: rgba(244, 239, 227, 0.06);
+  transform: translateX(2px);
 }
 
 .dropdown-card svg {
@@ -1327,12 +1337,12 @@ h3 {
 .section {
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 96px 0;
+  padding: clamp(84px, 8vw, 128px) 0;
 }
 
 .section-heading {
   max-width: 840px;
-  margin-bottom: 48px;
+  margin-bottom: clamp(42px, 5vw, 64px);
 }
 
 .section-heading.compact {
@@ -1346,7 +1356,7 @@ h3 {
 .company-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: clamp(16px, 2vw, 24px);
 }
 
 .product-overview {
@@ -1393,6 +1403,62 @@ h3 {
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: rgba(244, 239, 227, 0.045);
+}
+
+.product-card,
+.feature-card,
+.testimonial-card,
+.pricing-card,
+.bullet-card,
+.solution-row,
+.company-grid article,
+.contact-cards article,
+.module-stat,
+.demo-form,
+details,
+.ops-visual,
+.product-visual,
+.timeline-card,
+.signin-panel,
+.video-button,
+.cta-section {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) {
+  .testimonial-card:hover,
+  .pricing-card:hover,
+  .bullet-card:hover,
+  .company-grid article:hover,
+  .contact-cards article:hover,
+  .module-stat:hover,
+  .demo-form:hover,
+  details:hover,
+  .ops-visual:hover,
+  .product-visual:hover,
+  .timeline-card:hover,
+  .signin-panel:hover,
+  .video-button:hover {
+    transform: translateY(-4px);
+    border-color: rgba(207, 232, 216, 0.42);
+    background: rgba(244, 239, 227, 0.065);
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.28);
+  }
+
+  .feature-card:hover {
+    border-color: color-mix(in srgb, var(--feature-accent, var(--color-primary)) 58%, var(--rv-parchment) 10%);
+    box-shadow: 0 34px 96px rgba(0, 0, 0, 0.54);
+  }
+
+  .cta-section:hover {
+    transform: translateY(-4px);
+    border-color: rgba(230, 215, 255, 0.38);
+    box-shadow: 0 28px 86px rgba(0, 0, 0, 0.34);
+  }
 }
 
 .product-card,
@@ -1491,6 +1557,7 @@ h3 {
   transform: translateY(-4px);
   border-color: rgba(207, 232, 216, 0.64);
   background: rgba(207, 232, 216, 0.08);
+  box-shadow: 0 24px 76px rgba(0, 0, 0, 0.32);
 }
 
 .product-card svg,
@@ -1829,20 +1896,22 @@ h3 {
 .solution-row {
   display: grid;
   grid-template-columns: 72px 48px 1fr 32px;
-  gap: 24px;
+  gap: clamp(18px, 3vw, 32px);
   align-items: center;
   min-height: 144px;
-  padding: 24px;
+  padding: clamp(24px, 3vw, 34px);
   border-top: 0;
   border-left: 0;
   border-right: 0;
   border-radius: 0;
   background: transparent;
-  transition: background 160ms ease;
+  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
 }
 
 .solution-row:hover {
   background: rgba(244, 239, 227, 0.045);
+  border-color: rgba(207, 232, 216, 0.28);
+  transform: translateX(4px);
 }
 
 .solution-row svg {
@@ -1940,6 +2009,11 @@ summary {
   cursor: pointer;
   padding: 24px 0;
   font-weight: 700;
+  transition: color 160ms ease;
+}
+
+details:hover summary {
+  color: var(--color-primary);
 }
 
 details p {
@@ -1972,7 +2046,7 @@ details p {
 .subhero {
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 160px 0 96px;
+  padding: clamp(152px, 14vw, 190px) 0 clamp(80px, 8vw, 112px);
 }
 
 .simple-subhero {
@@ -1989,7 +2063,7 @@ details p {
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
-  gap: 64px;
+  gap: clamp(42px, 6vw, 76px);
   align-items: center;
 }
 
@@ -2005,17 +2079,17 @@ details p {
 .module-detail {
   display: grid;
   grid-template-columns: 320px 1fr;
-  gap: 48px;
+  gap: clamp(34px, 5vw, 64px);
   align-items: start;
 }
 
 .module-stat {
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 30px;
   background: rgba(244, 239, 227, 0.045);
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .module-stat svg {
@@ -2035,7 +2109,7 @@ details p {
 .bullet-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: clamp(14px, 2vw, 20px);
 }
 
 .bullet-card {
@@ -2061,10 +2135,10 @@ details p {
 .demo-form {
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: clamp(24px, 3vw, 34px);
   background: rgba(244, 239, 227, 0.045);
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .demo-form label {
@@ -2102,14 +2176,14 @@ details p {
 .contact-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 18px;
   margin-top: 32px;
 }
 
 .contact-cards article {
-  padding: 16px;
+  padding: 20px;
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .contact-cards span,
@@ -2202,6 +2276,20 @@ details p {
   gap: 8px;
 }
 
+.footer-column a,
+.footer-contact a,
+.footer-bottom a,
+.socials a {
+  transition: color 160ms ease, transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.footer-column a:hover,
+.footer-contact a:hover,
+.footer-bottom a:hover {
+  color: var(--color-text);
+  transform: translateX(2px);
+}
+
 .socials {
   display: flex;
   gap: 8px;
@@ -2216,6 +2304,13 @@ details p {
   border: 1px solid var(--color-line);
   border-radius: 6px;
   color: var(--color-muted);
+}
+
+.socials a:hover {
+  color: var(--color-primary);
+  border-color: rgba(207, 232, 216, 0.42);
+  background: rgba(207, 232, 216, 0.06);
+  transform: translateY(-2px);
 }
 
 .footer-bottom {
