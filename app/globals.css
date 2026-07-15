@@ -390,12 +390,12 @@ section {
 .entrance-left {
   width: 52%;
   display: flex;
-  padding: 24px;
+  padding: 104px 24px 24px;
 }
 
 .entrance-panel {
   position: absolute;
-  inset: 24px;
+  inset: 104px 24px 24px;
   border-radius: 32px;
 }
 
@@ -403,7 +403,7 @@ section {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(100vh - 48px);
+  min-height: calc(100vh - 128px);
   display: flex;
   flex-direction: column;
   padding: clamp(22px, 3vw, 44px);
@@ -581,7 +581,7 @@ section {
   width: 48%;
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 24px 0;
+  padding: 104px 24px 24px 0;
 }
 
 .entrance-right-top {
@@ -2457,7 +2457,7 @@ details p {
 
   .entrance-left {
     width: 100%;
-    padding: 16px;
+    padding: 96px 16px 16px;
   }
 
   .entrance-right {
@@ -2465,12 +2465,12 @@ details p {
   }
 
   .entrance-panel {
-    inset: 16px;
+    inset: 96px 16px 16px;
     border-radius: 28px;
   }
 
   .entrance-content {
-    min-height: calc(100svh - 32px);
+    min-height: calc(100svh - 112px);
     padding: 22px;
   }
 

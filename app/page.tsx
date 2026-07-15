@@ -18,7 +18,7 @@ import {
 
 export default function Home() {
   return (
-    <PageShell showNav={false}>
+    <PageShell>
       <EntranceHero />
       <HeroSpotlight />
       <Hero />
