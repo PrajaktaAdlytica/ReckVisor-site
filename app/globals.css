@@ -71,7 +71,8 @@ textarea {
 }
 
 main {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 
 section {
@@ -1078,9 +1079,9 @@ h3 {
 }
 
 .feature-section {
-  width: min(1120px, calc(100% - 48px));
-  padding-top: 140px;
-  padding-bottom: 220px;
+  width: min(1180px, calc(100% - 48px));
+  padding-top: 150px;
+  padding-bottom: 180px;
   text-align: center;
 }
 
@@ -1091,22 +1092,21 @@ h3 {
 }
 
 .feature-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
-  max-width: 1040px;
+  display: block;
+  max-width: 1080px;
   margin: 0 auto;
-  padding-bottom: 220px;
+  padding-bottom: 18vh;
 }
 
 .feature-card {
   position: sticky;
-  top: 118px;
-  min-height: 560px;
-  padding: 40px;
-  margin-bottom: -128px;
+  top: 112px;
+  min-height: min(620px, calc(100vh - 156px));
+  padding: clamp(32px, 4vw, 56px);
+  margin: 0 auto 30vh;
   overflow: hidden;
   text-align: left;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.34);
   background:
     linear-gradient(180deg, rgba(244, 239, 227, 0.055), rgba(244, 239, 227, 0.025)),
     var(--feature-bg, rgba(244, 239, 227, 0.045));
@@ -1117,23 +1117,32 @@ h3 {
 }
 
 .feature-card-2 {
-  top: 132px;
+  top: 126px;
+  z-index: 2;
 }
 
 .feature-card-3 {
-  top: 146px;
+  top: 140px;
+  z-index: 3;
 }
 
 .feature-card-4 {
-  top: 160px;
+  top: 154px;
+  z-index: 4;
 }
 
 .feature-card-5 {
-  top: 174px;
+  top: 168px;
+  z-index: 5;
 }
 
 .feature-card-6 {
-  top: 188px;
+  top: 182px;
+  z-index: 6;
+}
+
+.feature-card-1 {
+  z-index: 1;
 }
 
 .feature-card-1,
