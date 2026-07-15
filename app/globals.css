@@ -546,25 +546,33 @@ section {
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
   min-height: auto;
-  padding: 72px 0 72px;
+  padding: 92px 0 108px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
-  align-items: start;
-  gap: 64px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 48px;
   position: relative;
+  text-align: center;
+}
+
+.hero .hero-copy {
+  width: min(920px, 100%);
+  display: grid;
+  justify-items: center;
 }
 
 .hero .hero-copy h1 {
-  font-size: clamp(36px, 4.1vw, 60px);
-  line-height: 1.04;
-  max-width: 700px;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.08;
+  max-width: 820px;
 }
 
 .hero:before {
   content: "";
   position: absolute;
-  inset: 96px -48px auto auto;
-  width: 70%;
+  inset: 98px 0 auto;
+  width: 100%;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(207, 232, 216, 0.7), transparent);
 }
@@ -636,10 +644,15 @@ h3 {
 .hero-proof {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
   margin-top: 32px;
   color: rgba(244, 239, 227, 0.78);
   max-width: 520px;
+}
+
+.hero .ops-visual {
+  width: min(980px, 100%);
 }
 
 .hero-proof svg {
@@ -905,13 +918,16 @@ h3 {
 
 .product-overview .section-heading {
   max-width: 980px;
-  margin-right: max(24px, calc((100% - 1240px) / 2));
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: max(24px, calc((100% - 1240px) / 2));
+  text-align: center;
 }
 
 .product-overview .product-cards {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(460px, 520px);
+  grid-auto-columns: minmax(500px, 560px);
   grid-template-columns: none;
   gap: 24px;
   overflow-x: auto;
@@ -949,17 +965,19 @@ h3 {
 }
 
 .product-card {
-  min-height: 460px;
-  display: flex;
-  flex-direction: column;
+  min-height: 540px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
   overflow: hidden;
   position: relative;
+  padding: 28px;
   transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
 }
 
 .product-card-visual {
-  min-height: 210px;
-  margin: -8px -8px 24px;
+  min-height: 250px;
+  margin: -4px -4px 32px;
   border: 1px solid rgba(244, 239, 227, 0.1);
   border-radius: 6px;
   display: grid;
@@ -1021,6 +1039,13 @@ h3 {
 .product-card-body {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.product-card-body h3,
+.product-card-body p {
+  margin-bottom: 0;
 }
 
 .product-card:hover {
@@ -1032,7 +1057,6 @@ h3 {
 .product-card svg,
 .feature-card svg {
   color: var(--color-primary);
-  margin-bottom: 32px;
 }
 
 .product-card p,
@@ -1045,7 +1069,7 @@ h3 {
 }
 
 .product-card-link {
-  margin-top: auto;
+  margin-top: 32px;
   color: var(--color-primary);
   display: inline-flex;
   align-items: center;
@@ -1054,52 +1078,62 @@ h3 {
 }
 
 .feature-section {
-  padding-top: 120px;
-  padding-bottom: 120px;
+  width: min(1120px, calc(100% - 48px));
+  padding-top: 140px;
+  padding-bottom: 220px;
+  text-align: center;
 }
 
 .feature-section .section-heading {
   max-width: 980px;
-  margin-bottom: 72px;
+  margin: 0 auto 72px;
+  text-align: center;
 }
 
 .feature-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
-  max-width: 920px;
-  margin-left: auto;
+  gap: 0;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-bottom: 220px;
 }
 
 .feature-card {
   position: sticky;
-  top: 104px;
-  min-height: 440px;
-  padding: 32px;
+  top: 118px;
+  min-height: 560px;
+  padding: 40px;
+  margin-bottom: -128px;
   overflow: hidden;
+  text-align: left;
   background:
     linear-gradient(180deg, rgba(244, 239, 227, 0.055), rgba(244, 239, 227, 0.025)),
     var(--feature-bg, rgba(244, 239, 227, 0.045));
 }
 
+.feature-card:last-child {
+  margin-bottom: 0;
+}
+
 .feature-card-2 {
-  top: 120px;
+  top: 132px;
 }
 
 .feature-card-3 {
-  top: 136px;
+  top: 146px;
 }
 
 .feature-card-4 {
-  top: 152px;
+  top: 160px;
 }
 
 .feature-card-5 {
-  top: 168px;
+  top: 174px;
 }
 
 .feature-card-6 {
-  top: 184px;
+  top: 188px;
 }
 
 .feature-card-1,
@@ -1121,7 +1155,7 @@ h3 {
 }
 
 .feature-visual {
-  min-height: 168px;
+  min-height: 230px;
   margin: -8px -8px 36px;
   border: 1px solid rgba(244, 239, 227, 0.1);
   border-radius: 6px;
@@ -1183,6 +1217,7 @@ h3 {
   gap: 16px;
   padding: 24px 8px;
   border-bottom: 1px solid var(--color-line);
+  opacity: 0;
 }
 
 .timeline-item:last-child {
@@ -1206,6 +1241,7 @@ h3 {
   overflow: hidden;
   vertical-align: bottom;
   opacity: 0;
+  width: 0;
 }
 
 .solution-list {
@@ -1660,14 +1696,14 @@ details p {
 
 @keyframes revealUp {
   from {
-    opacity: 0;
-    transform: translateY(34px);
-    filter: blur(8px);
+    opacity: 0.72;
+    transform: translateY(28px);
+    filter: none;
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
+    filter: none;
   }
 }
 
@@ -1743,6 +1779,17 @@ details p {
   }
 }
 
+@keyframes timelineRowReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes cursorBlink {
   50% {
     border-color: transparent;
@@ -1813,9 +1860,14 @@ details p {
     width: 0;
     border-right: 1px solid var(--color-cta);
     animation:
-      typeLine var(--type-duration) steps(var(--chars)) both,
+      typeLine var(--type-duration) steps(var(--chars), end) both,
       cursorBlink 900ms step-end infinite;
-    animation-delay: var(--type-delay), var(--type-delay);
+    animation-delay: calc(var(--type-delay) + 220ms), calc(var(--type-delay) + 220ms);
+  }
+
+  .timeline-item {
+    animation: timelineRowReveal 420ms ease both;
+    animation-delay: var(--row-delay);
   }
 
   .button,
@@ -1872,6 +1924,12 @@ details p {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .timeline-item,
+  .typewriter-line {
+    opacity: 1;
+    width: auto;
   }
 }
 

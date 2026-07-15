@@ -481,6 +481,7 @@ export function WorkflowSection() {
                 "--chars": event.length,
                 "--i": index,
                 "--type-delay": `${index * 1.75}s`,
+                "--row-delay": `${index * 1.75}s`,
                 "--type-duration": `${Math.max(1.5, event.length * 0.045)}s`,
               } as CSSProperties
             }
