@@ -1,8 +1,17 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="64" height="64" rx="12" fill="#070806"/>
-  <rect x="12" y="12" width="40" height="40" rx="7" stroke="#D7FF5F" stroke-width="3"/>
-  <path d="M32 12V52" stroke="#D7FF5F" stroke-width="2" opacity=".45"/>
-  <path d="M12 32H52" stroke="#D7FF5F" stroke-width="2" opacity=".45"/>
-  <rect x="25" y="25" width="14" height="14" rx="3" fill="#D7FF5F"/>
-  <path d="M20 20H27M37 44H44M44 20H37M27 44H20" stroke="#7AD8FF" stroke-width="2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20231E"/>
+      <stop offset="1" stop-color="#0B0D0B"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="14" y1="16" x2="50" y2="49" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E3FFE5"/>
+      <stop offset="0.55" stop-color="#BDF1C3"/>
+      <stop offset="1" stop-color="#75C87B"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#bg)"/>
+  <path d="M14 17H40C48 17 53 22 53 29C53 36 48 40 40 40H36L46 49H35L23 38H39C42 38 45 36 45 32C45 29 42 27 39 27H14V17Z" fill="url(#mint)"/>
+  <path d="M14 32H24L41 49H30L14 34V32Z" fill="url(#mint)"/>
+  <path d="M28 38H40L49 49H37L28 38Z" fill="#0B0D0B" opacity="0.92"/>
 </svg>

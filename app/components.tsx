@@ -37,7 +37,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link className="logo" href="/" aria-label="ReckVisor home">
       <span className="logo-mark" aria-hidden="true">
-        <span />
+        <img src="/reckvisor-mark.svg" alt="" />
       </span>
       {!compact && <span className="logo-word">ReckVisor</span>}
     </Link>
