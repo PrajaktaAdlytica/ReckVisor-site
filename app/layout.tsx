@@ -32,8 +32,8 @@ export const metadata: Metadata = {
   description:
     "ReckVisor unifies inventory, incidents, capacity, racks, power, cooling, and customers for GPU cloud, AI lab, colocation, and enterprise infrastructure teams.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/favicon-reckvisor-v2.svg",
+    shortcut: "/favicon-reckvisor-v2.svg",
   },
   openGraph: {
     title: "ReckVisor | AI Infrastructure Data Center Ops",

@@ -1,0 +1,24 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rv-bg" x1="8" y1="5" x2="58" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1F231A"/>
+      <stop offset="0.52" stop-color="#11140F"/>
+      <stop offset="1" stop-color="#0B0D0B"/>
+    </linearGradient>
+    <linearGradient id="rv-mark" x1="12" y1="13" x2="53" y2="51" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4EFE3"/>
+      <stop offset="0.46" stop-color="#CFE8D8"/>
+      <stop offset="1" stop-color="#B9C7A5"/>
+    </linearGradient>
+    <filter id="rv-glow" x="2" y="4" width="60" height="58" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#CFE8D8" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#rv-bg)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="13.5" stroke="#F4EFE3" stroke-opacity="0.16"/>
+  <g filter="url(#rv-glow)">
+    <path d="M10.5 14H39.8C48.9 14 55 19.8 55 28C55 36.1 48.9 41 39.8 41H36.1L47.5 51H34.9L21.3 38.2H39.1C43 38.2 46 35.9 46 31.8C46 27.7 43 25.5 39 25.5H10.5V14Z" fill="url(#rv-mark)"/>
+    <path d="M10.5 32H22.4L41.6 51H29L10.5 34.3V32Z" fill="url(#rv-mark)"/>
+    <path d="M27.1 38.2H39.6L49.4 51H36.9L27.1 38.2Z" fill="#0B0D0B" opacity="0.94"/>
+  </g>
+</svg>
