@@ -427,7 +427,7 @@ export function ProductOverview() {
 
 export function FeatureGrid() {
   return (
-    <section className="section">
+    <section className="section feature-section">
       <div className="section-heading compact">
         <p className="eyebrow">Built for high-density operations</p>
         <h2>Purpose-built for the hard parts of AI data center ops.</h2>
@@ -476,7 +476,14 @@ export function WorkflowSection() {
           <div
             className="timeline-item"
             key={time}
-            style={{ "--chars": event.length, "--i": index } as CSSProperties}
+            style={
+              {
+                "--chars": event.length,
+                "--i": index,
+                "--type-delay": `${index * 1.75}s`,
+                "--type-duration": `${Math.max(1.5, event.length * 0.045)}s`,
+              } as CSSProperties
+            }
           >
             <strong>{time}</strong>
             <span>

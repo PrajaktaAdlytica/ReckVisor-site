@@ -74,6 +74,10 @@ main {
   overflow: hidden;
 }
 
+section {
+  scroll-margin-top: 112px;
+}
+
 ::selection {
   background: var(--color-primary);
   color: var(--color-bg);
@@ -541,13 +545,19 @@ main {
 .hero {
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
-  min-height: 100vh;
-  padding: 144px 0 64px;
+  min-height: auto;
+  padding: 72px 0 72px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
-  align-items: center;
+  align-items: start;
   gap: 64px;
   position: relative;
+}
+
+.hero .hero-copy h1 {
+  font-size: clamp(36px, 4.1vw, 60px);
+  line-height: 1.04;
+  max-width: 700px;
 }
 
 .hero:before {
@@ -887,6 +897,36 @@ h3 {
   gap: 16px;
 }
 
+.product-overview {
+  width: min(100%, 1440px);
+  padding-left: max(24px, calc((100% - 1240px) / 2));
+  padding-right: 0;
+}
+
+.product-overview .section-heading {
+  max-width: 980px;
+  margin-right: max(24px, calc((100% - 1240px) / 2));
+}
+
+.product-overview .product-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(460px, 520px);
+  grid-template-columns: none;
+  gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: max(24px, calc((100% - 1240px) / 2));
+  padding: 0 max(24px, calc((100% - 1240px) / 2)) 18px 0;
+  scrollbar-color: rgba(230, 215, 255, 0.5) rgba(244, 239, 227, 0.08);
+}
+
+.product-overview .product-card {
+  scroll-snap-align: start;
+}
+
 .product-card,
 .feature-card,
 .testimonial-card,
@@ -909,7 +949,7 @@ h3 {
 }
 
 .product-card {
-  min-height: 380px;
+  min-height: 460px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -918,7 +958,7 @@ h3 {
 }
 
 .product-card-visual {
-  min-height: 154px;
+  min-height: 210px;
   margin: -8px -8px 24px;
   border: 1px solid rgba(244, 239, 227, 0.1);
   border-radius: 6px;
@@ -1013,17 +1053,53 @@ h3 {
   font-weight: 700;
 }
 
+.feature-section {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.feature-section .section-heading {
+  max-width: 980px;
+  margin-bottom: 72px;
+}
+
 .feature-grid {
-  grid-template-columns: repeat(3, 1fr);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 920px;
+  margin-left: auto;
 }
 
 .feature-card {
-  position: relative;
-  min-height: 320px;
+  position: sticky;
+  top: 104px;
+  min-height: 440px;
+  padding: 32px;
   overflow: hidden;
   background:
     linear-gradient(180deg, rgba(244, 239, 227, 0.055), rgba(244, 239, 227, 0.025)),
     var(--feature-bg, rgba(244, 239, 227, 0.045));
+}
+
+.feature-card-2 {
+  top: 120px;
+}
+
+.feature-card-3 {
+  top: 136px;
+}
+
+.feature-card-4 {
+  top: 152px;
+}
+
+.feature-card-5 {
+  top: 168px;
+}
+
+.feature-card-6 {
+  top: 184px;
 }
 
 .feature-card-1,
@@ -1045,8 +1121,8 @@ h3 {
 }
 
 .feature-visual {
-  min-height: 112px;
-  margin: -8px -8px 28px;
+  min-height: 168px;
+  margin: -8px -8px 36px;
   border: 1px solid rgba(244, 239, 227, 0.1);
   border-radius: 6px;
   padding: 16px;
@@ -1067,7 +1143,7 @@ h3 {
 
 .feature-card:nth-child(2n) .feature-visual span:nth-child(3n),
 .feature-card:nth-child(2n + 1) .feature-visual span:nth-child(4n) {
-  min-height: 52px;
+  min-height: 74px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--feature-accent, var(--color-primary)) 42%, transparent), rgba(11, 13, 11, 0.18));
 }
 
@@ -1129,6 +1205,7 @@ h3 {
   white-space: nowrap;
   overflow: hidden;
   vertical-align: bottom;
+  opacity: 0;
 }
 
 .solution-list {
@@ -1657,9 +1734,11 @@ details p {
 
 @keyframes typeLine {
   from {
+    opacity: 1;
     width: 0;
   }
   to {
+    opacity: 1;
     width: calc(var(--chars) * 1ch);
   }
 }
@@ -1734,9 +1813,9 @@ details p {
     width: 0;
     border-right: 1px solid var(--color-cta);
     animation:
-      typeLine 1.35s steps(var(--chars)) both,
+      typeLine var(--type-duration) steps(var(--chars)) both,
       cursorBlink 900ms step-end infinite;
-    animation-delay: calc(260ms + var(--i) * 360ms), calc(260ms + var(--i) * 360ms);
+    animation-delay: var(--type-delay), var(--type-delay);
   }
 
   .button,
@@ -1933,6 +2012,7 @@ details p {
     width: auto;
     max-width: 100%;
     white-space: normal;
+    opacity: 1;
     border-right: 0;
     animation: none;
   }
