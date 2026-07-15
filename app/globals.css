@@ -1010,10 +1010,10 @@ section {
 .hero:before {
   content: "";
   position: absolute;
-  inset: 98px 0 auto;
+  inset: 32px 0 auto;
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(207, 232, 216, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(207, 232, 216, 0.34), transparent);
 }
 
 .eyebrow {
