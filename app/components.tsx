@@ -1,0 +1,660 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import {
+  ArrowRight,
+  AtSign,
+  BadgeCheck,
+  ChevronDown,
+  Circle,
+  GitBranch,
+  Menu,
+  Play,
+  Shield,
+  Video,
+} from "lucide-react";
+import {
+  faqs,
+  featureCards,
+  navProducts,
+  opsIcons,
+  platformRows,
+  pricingPlans,
+  productDetails,
+  solutions,
+  stats,
+  testimonials,
+  timeline,
+  trustNames,
+} from "./site-data";
+
+type ProductKey = keyof typeof productDetails;
+
+export function Logo({ compact = false }: { compact?: boolean }) {
+  return (
+    <Link className="logo" href="/" aria-label="ReckVisor home">
+      <span className="logo-mark" aria-hidden="true">
+        <span />
+      </span>
+      {!compact && <span className="logo-word">ReckVisor</span>}
+    </Link>
+  );
+}
+
+export function Navbar() {
+  return (
+    <header className="site-header">
+      <nav className="nav-shell" aria-label="Primary navigation">
+        <Logo />
+        <button className="mobile-menu" aria-label="Open navigation">
+          <Menu size={18} />
+        </button>
+        <div className="nav-links">
+          <div className="nav-item">
+            <button className="nav-trigger">
+              Product <ChevronDown size={14} />
+            </button>
+            <div className="dropdown product-dropdown">
+              {navProducts.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link href={item.href} key={item.slug} className="dropdown-card">
+                    <Icon size={18} />
+                    <span>
+                      <strong>{item.name}</strong>
+                      <small>{item.description}</small>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+          <div className="nav-item">
+            <button className="nav-trigger">
+              Solutions <ChevronDown size={14} />
+            </button>
+            <div className="dropdown solutions-dropdown">
+              {solutions.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link href={item.href} key={item.name} className="dropdown-card">
+                    <Icon size={18} />
+                    <span>
+                      <strong>{item.name}</strong>
+                      <small>{item.description}</small>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+          <Link href="/#platform">Platform</Link>
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/company">Company</Link>
+          <Link href="/contact">Contact</Link>
+        </div>
+        <div className="nav-actions">
+          <Link className="text-link" href="/sign-in">
+            Sign in
+          </Link>
+          <Link className="button button-small" href="/demo">
+            Demo
+          </Link>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <Logo />
+          <p>
+            AI infrastructure data center ops for GPU clouds, AI labs, colocation teams,
+            and enterprise infrastructure leaders.
+          </p>
+          <div className="socials" aria-label="Social links">
+            <Link href="https://www.linkedin.com" aria-label="LinkedIn">
+              <BadgeCheck size={18} />
+            </Link>
+            <Link href="https://x.com" aria-label="X">
+              <AtSign size={18} />
+            </Link>
+            <Link href="https://www.youtube.com" aria-label="YouTube">
+              <Video size={18} />
+            </Link>
+            <Link href="https://github.com" aria-label="GitHub">
+              <GitBranch size={18} />
+            </Link>
+          </div>
+        </div>
+        <FooterColumn
+          title="Product"
+          links={navProducts.map((item) => ({ label: item.name, href: item.href }))}
+        />
+        <FooterColumn
+          title="Solutions"
+          links={solutions.map((item) => ({ label: item.name, href: item.href }))}
+        />
+        <FooterColumn
+          title="Company"
+          links={[
+            { label: "Pricing", href: "/pricing" },
+            { label: "About", href: "/company" },
+            { label: "Contact", href: "/contact" },
+            { label: "Request demo", href: "/demo" },
+            { label: "Sign in", href: "/sign-in" },
+          ]}
+        />
+        <div className="footer-contact">
+          <h3>Contact</h3>
+          <p>ReckVisor sp. z o.o.</p>
+          <p>Prosta 20, 00-850 Warsaw, Poland</p>
+          <Link href="mailto:hello@reckvisor.com">hello@reckvisor.com</Link>
+          <Link href="mailto:sales@reckvisor.com">sales@reckvisor.com</Link>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>(c) 2026 ReckVisor. All rights reserved.</span>
+        <div>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/security">Security</Link>
+          <Link href="/terms">Terms</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: { label: string; href: string }[];
+}) {
+  return (
+    <div className="footer-column">
+      <h3>{title}</h3>
+      {links.map((link) => (
+        <Link href={link.href} key={link.label}>
+          {link.label}
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+export function PageShell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Navbar />
+      <main>{children}</main>
+      <Footer />
+    </>
+  );
+}
+
+export function Hero() {
+  return (
+    <section className="hero">
+      <div className="hero-copy">
+        <p className="eyebrow">AI infrastructure data center ops</p>
+        <h1>Run GPU data centers from the rack up.</h1>
+        <p className="hero-lede">
+          ReckVisor unifies inventory, incidents, capacity, customers, power, and cooling
+          for infrastructure teams operating high-density AI environments.
+        </p>
+        <div className="hero-actions">
+          <Link className="button" href="/demo">
+            Request demo <ArrowRight size={18} />
+          </Link>
+          <Link className="button button-ghost" href="/products/capacity">
+            See capacity layer
+          </Link>
+        </div>
+        <div className="hero-proof">
+          <Shield size={18} />
+          <span>Built from Poland for EU-grade reliability, auditability, and infrastructure rigor.</span>
+        </div>
+      </div>
+      <OperationsVisual />
+    </section>
+  );
+}
+
+export function OperationsVisual() {
+  return (
+    <div className="ops-visual" aria-label="ReckVisor operations dashboard preview">
+      <div className="ops-topline">
+        <div>
+          <span className="dot" />
+          Live operations
+        </div>
+        <strong>Warsaw DC-1</strong>
+      </div>
+      <div className="ops-grid">
+        {stats.map((item) => (
+          <div className="metric-tile" key={item.label}>
+            <strong>{item.value}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+      <div className="rack-map">
+        {Array.from({ length: 28 }).map((_, index) => (
+          <span
+            className={index % 9 === 0 ? "hot" : index % 6 === 0 ? "watch" : "ok"}
+            key={index}
+          />
+        ))}
+      </div>
+      <div className="ops-table">
+        <div className="ops-table-head">
+          <span>Rack</span>
+          <span>Load</span>
+          <span>Risk</span>
+          <span>Owner</span>
+        </div>
+        {platformRows.map((row) => (
+          <div className="ops-row" key={row[0]}>
+            <span>{row[0]}</span>
+            <span>{row[2]}</span>
+            <span>{row[3]}</span>
+            <span>{row[4]}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function TrustedBy() {
+  const names = [...trustNames, ...trustNames];
+  return (
+    <section className="trust-section" aria-label="Infrastructure teams and market references">
+      <p>Built for the operational reality of teams like</p>
+      <div className="logo-marquee">
+        <div className="logo-track">
+          {names.map((name, index) => (
+            <span key={`${name}-${index}`}>{name}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ProductOverview() {
+  return (
+    <section className="section product-overview" id="platform">
+      <div className="section-heading">
+        <p className="eyebrow">One model for the physical AI stack</p>
+        <h2>Inventory, incidents, and capacity finally share the same truth.</h2>
+        <p>
+          ReckVisor connects the operational surfaces that GPU infrastructure teams usually
+          manage in separate tools: racks, power, cooling, assets, customers, failures, and
+          expansion plans.
+        </p>
+      </div>
+      <div className="product-cards">
+        {navProducts.map((product) => {
+          const Icon = product.icon;
+          return (
+            <Link href={product.href} className="product-card" key={product.slug}>
+              <Icon size={22} />
+              <h3>ReckVisor {product.name}</h3>
+              <p>{product.description}</p>
+              <span>
+                Explore module <ArrowRight size={16} />
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function FeatureGrid() {
+  return (
+    <section className="section">
+      <div className="section-heading compact">
+        <p className="eyebrow">Built for high-density operations</p>
+        <h2>Purpose-built for the hard parts of AI data center ops.</h2>
+      </div>
+      <div className="feature-grid">
+        {featureCards.map((feature) => {
+          const Icon = feature.icon;
+          return (
+            <article className="feature-card" key={feature.title}>
+              <Icon size={22} />
+              <h3>{feature.title}</h3>
+              <p>{feature.body}</p>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function WorkflowSection() {
+  return (
+    <section className="section workflow-section">
+      <div className="workflow-copy">
+        <p className="eyebrow">From alert to customer impact</p>
+        <h2>When a rack heats up, the platform already knows what is at stake.</h2>
+        <p>
+          ReckVisor brings physical context into the incident timeline: which rack,
+          which circuit, which cooling zone, which customer, which capacity plan.
+        </p>
+        <div className="icon-row">
+          {opsIcons.map((Icon, index) => (
+            <span key={index}>
+              <Icon size={18} />
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="timeline-card">
+        {timeline.map(([time, event]) => (
+          <div className="timeline-item" key={time}>
+            <strong>{time}</strong>
+            <span>{event}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function SolutionsSection() {
+  return (
+    <section className="section solutions-section">
+      <div className="section-heading">
+        <p className="eyebrow">Who it is for</p>
+        <h2>For the teams that make AI infrastructure physically real.</h2>
+      </div>
+      <div className="solution-list">
+        {solutions.map((solution, index) => {
+          const Icon = solution.icon;
+          const ids = ["gpu-clouds", "ai-labs", "colo", "enterprise"];
+          return (
+            <article className="solution-row" id={ids[index]} key={solution.name}>
+              <span className="solution-number">0{index + 1}</span>
+              <Icon size={24} />
+              <div>
+                <h3>{solution.name}</h3>
+                <p>{solution.description}</p>
+              </div>
+              <ArrowRight size={18} />
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function Testimonials() {
+  return (
+    <section className="section testimonials-section">
+      <div className="section-heading compact">
+        <p className="eyebrow">Operator trust</p>
+        <h2>Made for teams that cannot afford vague infrastructure data.</h2>
+      </div>
+      <div className="testimonial-grid">
+        {testimonials.map((item) => (
+          <article className="testimonial-card" key={item.name}>
+            <p>"{item.quote}"</p>
+            <div>
+              <strong>{item.name}</strong>
+              <span>{item.role}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function PricingSection({ full = false }: { full?: boolean }) {
+  return (
+    <section className={full ? "section pricing-section full-pricing" : "section pricing-section"}>
+      <div className="section-heading">
+        <p className="eyebrow">Pricing</p>
+        <h2>Start with the operating layer your infrastructure needs now.</h2>
+        <p>
+          Plans are demo-led because rack counts, sites, integrations, and operational
+          maturity vary across GPU clouds, colocation providers, and AI labs.
+        </p>
+      </div>
+      <div className="pricing-grid">
+        {pricingPlans.map((plan) => (
+          <article className={plan.featured ? "pricing-card featured" : "pricing-card"} key={plan.name}>
+            <h3>{plan.name}</h3>
+            <strong>{plan.price}</strong>
+            <p>{plan.body}</p>
+            <ul>
+              {plan.items.map((item) => (
+                <li key={item}>
+                  <Circle size={8} /> {item}
+                </li>
+              ))}
+            </ul>
+            <Link className={plan.featured ? "button" : "button button-ghost"} href="/demo">
+              Talk to sales
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function AboutSection() {
+  return (
+    <section className="section about-section">
+      <div>
+        <p className="eyebrow">Company</p>
+        <h2>Born in Poland for the next generation of European AI infrastructure.</h2>
+      </div>
+      <p>
+        ReckVisor exists because AI infrastructure has become too physical, too dense,
+        and too customer-critical to run from disconnected exports. Our product brings
+        data center operations, facilities, SRE, and commercial teams into one operating
+        language.
+      </p>
+    </section>
+  );
+}
+
+export function FAQSection() {
+  return (
+    <section className="section faq-section">
+      <div className="section-heading compact">
+        <p className="eyebrow">FAQ</p>
+        <h2>Questions infrastructure teams ask first.</h2>
+      </div>
+      <div className="faq-list">
+        {faqs.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function CTASection() {
+  return (
+    <section className="cta-section">
+      <div>
+        <p className="eyebrow">Request demo</p>
+        <h2>Show ReckVisor the racks, sites, and workflows you need to bring under control.</h2>
+      </div>
+      <Link className="button" href="/demo">
+        Book infrastructure review <ArrowRight size={18} />
+      </Link>
+    </section>
+  );
+}
+
+export function ProductPage({ productKey }: { productKey: ProductKey }) {
+  const product = productDetails[productKey];
+  const Icon = product.icon;
+  const siblings = navProducts.filter((item) => item.slug !== productKey);
+  return (
+    <PageShell>
+      <section className="subhero product-subhero">
+        <div>
+          <p className="eyebrow">{product.eyebrow}</p>
+          <h1>{product.title}</h1>
+          <p>{product.summary}</p>
+          <div className="hero-actions">
+            <Link className="button" href="/demo">
+              Request demo <ArrowRight size={18} />
+            </Link>
+            <Link className="button button-ghost" href="/#platform">
+              View platform
+            </Link>
+          </div>
+        </div>
+        <ProductVisual productKey={productKey} />
+      </section>
+      <section className="section module-detail">
+        <div className="module-stat">
+          <Icon size={28} />
+          <strong>{product.metric}</strong>
+          <span>{product.metricLabel}</span>
+        </div>
+        <div>
+          <h2>What teams use it for</h2>
+          <div className="bullet-grid">
+            {product.bullets.map((bullet) => (
+              <div className="bullet-card" key={bullet}>
+                <Circle size={9} /> <p>{bullet}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section related-products">
+        <div className="section-heading compact">
+          <p className="eyebrow">Connected modules</p>
+          <h2>Each module gets stronger with the others.</h2>
+        </div>
+        <div className="product-cards">
+          {siblings.map((item) => {
+            const SiblingIcon = item.icon;
+            return (
+              <Link className="product-card" href={item.href} key={item.slug}>
+                <SiblingIcon size={22} />
+                <h3>ReckVisor {item.name}</h3>
+                <p>{item.description}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+      <CTASection />
+    </PageShell>
+  );
+}
+
+export function ProductVisual({ productKey }: { productKey: ProductKey }) {
+  const product = productDetails[productKey];
+  return (
+    <div className="product-visual">
+      <div className="ops-topline">
+        <div>
+          <span className="dot" />
+          {product.visualTitle}
+        </div>
+        <strong>{product.metric}</strong>
+      </div>
+      <div className="product-rows">
+        {product.visualRows.map((row) => (
+          <div className="product-row" key={row.join("-")}>
+            {row.map((cell) => (
+              <span key={cell}>{cell}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function DemoForm() {
+  return (
+    <form className="demo-form">
+      <label>
+        Work email
+        <input name="email" type="email" placeholder="you@company.com" />
+      </label>
+      <label>
+        Company
+        <input name="company" type="text" placeholder="GPU Cloud Europe" />
+      </label>
+      <label>
+        Infrastructure type
+        <select name="type" defaultValue="">
+          <option value="" disabled>
+            Select one
+          </option>
+          <option>GPU cloud provider</option>
+          <option>AI lab</option>
+          <option>Colocation operator</option>
+          <option>Enterprise infrastructure team</option>
+        </select>
+      </label>
+      <label>
+        What should ReckVisor help with?
+        <textarea name="message" placeholder="Racks, power, cooling, incidents, capacity, customers..." />
+      </label>
+      <button className="button" type="submit">
+        Submit request <ArrowRight size={18} />
+      </button>
+    </form>
+  );
+}
+
+export function SignInPanel() {
+  return (
+    <div className="signin-panel">
+      <Logo />
+      <h1>Sign in to ReckVisor</h1>
+      <p>Access your AI infrastructure operations workspace.</p>
+      <form className="demo-form">
+        <label>
+          Email
+          <input type="email" placeholder="ops@company.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" placeholder="Password" />
+        </label>
+        <button className="button" type="submit">
+          Sign in
+        </button>
+      </form>
+      <Link href="/demo">
+        Need access? Request a workspace <ArrowRight size={16} />
+      </Link>
+    </div>
+  );
+}
+
+export function VideoButton() {
+  return (
+    <Link className="video-button" href="/demo">
+      <Play size={16} /> Watch product walkthrough
+    </Link>
+  );
+}
