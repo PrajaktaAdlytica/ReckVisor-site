@@ -804,10 +804,18 @@ export function ProductPage({ productKey }: { productKey: ProductKey }) {
           {siblings.map((item) => {
             const SiblingIcon = item.icon;
             return (
-              <Link className="product-card" href={item.href} key={item.slug}>
-                <SiblingIcon size={22} />
-                <h3>ReckVisor {item.name}</h3>
-                <p>{item.description}</p>
+              <Link className="product-card related-product-card" href={item.href} key={item.slug}>
+                <div className="related-product-visual" aria-hidden="true">
+                  <img src={`/reckvisor-illustrations/${item.slug}.svg`} alt="" />
+                </div>
+                <div className="related-product-copy">
+                  <SiblingIcon size={28} strokeWidth={1.7} />
+                  <h3>ReckVisor {item.name}</h3>
+                  <p>{item.description}</p>
+                </div>
+                <span className="related-product-arrow" aria-hidden="true">
+                  <ArrowRight size={18} />
+                </span>
               </Link>
             );
           })}
