@@ -1,6 +1,7 @@
 import {
   AboutSection,
   CTASection,
+  EntranceHero,
   FAQSection,
   FeatureGrid,
   Hero,
@@ -17,7 +18,8 @@ import {
 
 export default function Home() {
   return (
-    <PageShell>
+    <PageShell showNav={false}>
+      <EntranceHero />
       <HeroSpotlight />
       <Hero />
       <TrustedBy />

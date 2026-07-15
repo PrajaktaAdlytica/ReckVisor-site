@@ -6,6 +6,8 @@ import {
   BadgeCheck,
   ChevronDown,
   Circle,
+  BookOpen,
+  Download,
   GitBranch,
   Gauge,
   Menu,
@@ -13,7 +15,9 @@ import {
   Server,
   Shield,
   Snowflake,
+  Sparkles,
   Video,
+  Wand2,
   Zap,
 } from "lucide-react";
 import {
@@ -191,14 +195,135 @@ function FooterColumn({
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({
+  children,
+  showNav = true,
+}: {
+  children: ReactNode;
+  showNav?: boolean;
+}) {
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
-      <Navbar />
+      {showNav && <Navbar />}
       <main>{children}</main>
       <Footer />
     </>
+  );
+}
+
+export function EntranceHero() {
+  return (
+    <section className="entrance-hero" aria-label="ReckVisor entrance">
+      <video
+        className="entrance-video"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
+      <div className="entrance-scrim" aria-hidden="true" />
+      <div className="entrance-left">
+        <div className="entrance-panel liquid-glass-strong" aria-hidden="true" />
+        <div className="entrance-content">
+          <nav className="entrance-nav" aria-label="Entrance navigation">
+            <Link className="entrance-brand" href="/">
+              <img src="/reckvisor-mark.svg" alt="" />
+              <span>reckvisor</span>
+            </Link>
+            <Link className="entrance-menu liquid-glass" href="/#platform">
+              Menu <Menu size={16} />
+            </Link>
+          </nav>
+
+          <div className="entrance-center">
+            <img className="entrance-hero-logo" src="/reckvisor-mark.svg" alt="" />
+            <h1>
+              Run GPU data centers <em>from the rack up</em>
+            </h1>
+            <Link className="entrance-cta liquid-glass-strong" href="/demo">
+              Request demo
+              <span>
+                <Download size={16} />
+              </span>
+            </Link>
+            <div className="entrance-pills" aria-label="Core platform modules">
+              <span className="liquid-glass">Inventory</span>
+              <span className="liquid-glass">Incidents</span>
+              <span className="liquid-glass">Capacity</span>
+            </div>
+          </div>
+
+          <div className="entrance-quote">
+            <span>Infrastructure command</span>
+            <p>
+              Real operations need <em>one visible model</em> from rack, power, and cooling to customer impact.
+            </p>
+            <div>
+              <i />
+              <strong>RECKVISOR AI OPS</strong>
+              <i />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside className="entrance-right" aria-label="ReckVisor operating system preview">
+        <div className="entrance-right-top">
+          <div className="entrance-social liquid-glass">
+            <Link href="https://x.com" aria-label="X">
+              <span aria-hidden="true">X</span>
+            </Link>
+            <Link href="https://www.linkedin.com" aria-label="LinkedIn">
+              <span aria-hidden="true">in</span>
+            </Link>
+            <Link href="https://www.instagram.com" aria-label="Instagram">
+              <span aria-hidden="true">ig</span>
+            </Link>
+            <ArrowRight size={16} />
+          </div>
+          <Link className="entrance-account liquid-glass" href="/sign-in" aria-label="Sign in">
+            <Sparkles size={16} />
+          </Link>
+        </div>
+
+        <div className="entrance-community liquid-glass">
+          <h2>Enter the operating layer</h2>
+          <p>Inventory, incidents, capacity, customers, power, and cooling in one shared model.</p>
+        </div>
+
+        <div className="entrance-feature liquid-glass-strong">
+          <div className="entrance-feature-grid">
+            <article className="liquid-glass">
+              <span>
+                <Wand2 size={18} />
+              </span>
+              <h3>Processing</h3>
+              <p>Model live rack, circuit, and thermal signals.</p>
+            </article>
+            <article className="liquid-glass">
+              <span>
+                <BookOpen size={18} />
+              </span>
+              <h3>Capacity archive</h3>
+              <p>Learn from every incident and expansion plan.</p>
+            </article>
+          </div>
+          <article className="entrance-bottom-card liquid-glass">
+            <img src="/reckvisor-illustrations/capacity.svg" alt="" />
+            <div>
+              <h3>Advanced rack sculpting</h3>
+              <p>Plan GPU density before heat, power, or contract risk appears.</p>
+            </div>
+            <Link href="/#platform" aria-label="Explore platform">
+              +
+            </Link>
+          </article>
+        </div>
+      </aside>
+    </section>
   );
 }
 

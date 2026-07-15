@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Instrument_Sans, Poppins, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -12,6 +12,19 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+const poppins = Poppins({
+  variable: "--font-entrance",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-entrance-serif",
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -39,7 +52,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${instrumentSans.variable} ${ibmPlexMono.variable} antialiased`}
+        className={`${instrumentSans.variable} ${ibmPlexMono.variable} ${poppins.variable} ${sourceSerif.variable} antialiased`}
       >
         {children}
       </body>
