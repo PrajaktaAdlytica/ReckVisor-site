@@ -179,7 +179,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>(c) 2026 ReckVisor. All rights reserved.</span>
+        <span>(c) 2025 ReckVisor. All rights reserved.</span>
         <div>
           <Link href="/privacy">Privacy</Link>
           <Link href="/security">Security</Link>
