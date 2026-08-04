@@ -354,6 +354,108 @@ section {
   display: none;
 }
 
+.mobile-nav {
+  display: none;
+  position: relative;
+}
+
+.mobile-nav summary {
+  list-style: none;
+}
+
+.mobile-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(280px, calc(100vw - 48px));
+  padding: 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: rgba(16, 18, 13, 0.98);
+  box-shadow: var(--shadow);
+}
+
+.mobile-nav-panel a:not(.button) {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: rgba(244, 239, 227, 0.82);
+}
+
+.mobile-nav-panel a:not(.button):hover {
+  color: var(--color-text);
+  background: rgba(244, 239, 227, 0.07);
+}
+
+.mobile-nav-panel .button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.funding-announcement {
+  width: min(1240px, calc(100% - 48px));
+  margin: 28px auto 0;
+}
+
+.funding-announcement-card {
+  min-height: 84px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 20px;
+  border: 1px solid rgba(230, 215, 255, 0.28);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, rgba(230, 215, 255, 0.11), transparent 38%),
+    var(--color-surface);
+  box-shadow: 0 18px 52px rgba(0, 0, 0, 0.2);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.funding-announcement-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 215, 255, 0.58);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+.funding-label {
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: var(--color-cta);
+  color: var(--color-bg);
+  font-family: var(--font-heading), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.funding-announcement-card strong {
+  font-family: var(--font-heading), monospace;
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-weight: 500;
+}
+
+.funding-date,
+.funding-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.funding-link {
+  color: var(--color-cta);
+  font-weight: 700;
+}
+
 .entrance-hero {
   --entrance-white: 0 0% 100%;
   --entrance-black: 0 0% 0%;
@@ -2049,6 +2151,172 @@ details p {
   padding: clamp(152px, 14vw, 190px) 0 clamp(80px, 8vw, 112px);
 }
 
+.announcement-article {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(152px, 14vw, 190px) 0 clamp(84px, 9vw, 128px);
+}
+
+.announcement-header {
+  max-width: 980px;
+  padding-bottom: clamp(52px, 6vw, 76px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.announcement-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 56px;
+  color: var(--color-muted);
+  font-size: 14px;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.announcement-back:hover {
+  color: var(--color-text);
+  transform: translateX(-2px);
+}
+
+.announcement-header h1 {
+  max-width: 1040px;
+  font-size: clamp(46px, 6vw, 82px);
+  line-height: 1.02;
+}
+
+.announcement-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-muted);
+  font-family: var(--font-heading), monospace;
+  font-size: 13px;
+}
+
+.announcement-intro {
+  max-width: 780px;
+  margin: 44px 0 0;
+  color: var(--color-text);
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.45;
+}
+
+.announcement-body {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding-top: clamp(64px, 8vw, 104px);
+}
+
+.announcement-body > section {
+  padding: 0 0 clamp(54px, 7vw, 84px);
+}
+
+.announcement-body h2 {
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.06;
+}
+
+.announcement-body p {
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 1.78;
+}
+
+.announcement-body .eyebrow {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.announcement-investor {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 clamp(64px, 8vw, 96px);
+  padding: 28px;
+  border: 1px solid rgba(230, 215, 255, 0.3);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.announcement-investor > span {
+  color: var(--color-muted);
+  font-family: var(--font-heading), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.announcement-investor strong {
+  font-family: var(--font-heading), monospace;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.announcement-investor p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.announcement-investor a,
+.announcement-profile-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-cta);
+  font-weight: 700;
+}
+
+.announcement-profile-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.announcement-profile-links a {
+  min-height: 64px;
+  justify-content: space-between;
+  padding: 0 18px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: rgba(244, 239, 227, 0.04);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.announcement-profile-links a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 215, 255, 0.48);
+  background: rgba(230, 215, 255, 0.07);
+}
+
+.announcement-cta {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 96px;
+  padding: clamp(32px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, rgba(230, 215, 255, 0.12), transparent 44%),
+    var(--color-surface);
+}
+
+.announcement-cta h2 {
+  max-width: 760px;
+  margin-bottom: 0;
+  font-size: clamp(34px, 4vw, 54px);
+}
+
+.announcement-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .simple-subhero {
   max-width: 980px;
 }
@@ -2612,6 +2880,11 @@ details p {
     display: none;
   }
 
+  .mobile-nav {
+    display: block;
+    margin-left: auto;
+  }
+
   .mobile-menu {
     width: 40px;
     height: 40px;
@@ -2621,6 +2894,19 @@ details p {
     border-radius: 6px;
     background: transparent;
     color: var(--color-text);
+  }
+
+  .funding-announcement-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .funding-date {
+    display: none;
+  }
+
+  .announcement-cta {
+    grid-template-columns: 1fr;
+    align-items: start;
   }
 
   .hero,
@@ -2730,6 +3016,76 @@ details p {
   .subhero,
   .cta-section {
     width: min(100% - 32px, 1240px);
+  }
+
+  .funding-announcement,
+  .announcement-article,
+  .announcement-cta {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .funding-announcement {
+    margin-top: 16px;
+  }
+
+  .funding-announcement-card {
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .funding-label {
+    width: max-content;
+  }
+
+  .funding-announcement-card strong {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .funding-link {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 0;
+  }
+
+  .funding-link svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .announcement-header h1 {
+    font-size: 42px;
+  }
+
+  .announcement-back {
+    margin-bottom: 40px;
+  }
+
+  .announcement-body p {
+    font-size: 17px;
+  }
+
+  .announcement-investor {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .announcement-profile-links {
+    grid-template-columns: 1fr;
+  }
+
+  .announcement-cta {
+    margin-bottom: 64px;
+    padding: 28px;
+  }
+
+  .announcement-cta-actions,
+  .announcement-cta-actions .button {
+    width: 100%;
   }
 
   h1 {

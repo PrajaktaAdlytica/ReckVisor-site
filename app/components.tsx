@@ -4,6 +4,7 @@ import {
   ArrowRight,
   AtSign,
   BadgeCheck,
+  CalendarDays,
   ChevronDown,
   Circle,
   BookOpen,
@@ -53,9 +54,20 @@ export function Navbar() {
     <header className="site-header">
       <nav className="nav-shell" aria-label="Primary navigation">
         <Logo />
-        <button className="mobile-menu" aria-label="Open navigation">
-          <Menu size={18} />
-        </button>
+        <details className="mobile-nav">
+          <summary className="mobile-menu" aria-label="Open navigation">
+            <Menu size={18} />
+          </summary>
+          <div className="mobile-nav-panel">
+            <Link href="/#platform">Platform</Link>
+            <Link href="/pricing">Pricing</Link>
+            <Link href="/news/rackvisor-550k-tiphub-funding">News</Link>
+            <Link href="/company">Company</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/sign-in">Sign in</Link>
+            <Link className="button button-small" href="/demo">Request demo</Link>
+          </div>
+        </details>
         <div className="nav-links">
           <div className="nav-item">
             <button className="nav-trigger">
@@ -97,6 +109,7 @@ export function Navbar() {
           </div>
           <Link href="/#platform">Platform</Link>
           <Link href="/pricing">Pricing</Link>
+          <Link href="/news/rackvisor-550k-tiphub-funding">News</Link>
           <Link href="/company">Company</Link>
           <Link href="/contact">Contact</Link>
         </div>
@@ -124,7 +137,7 @@ export function Footer() {
             and enterprise infrastructure leaders.
           </p>
           <div className="socials" aria-label="Social links">
-            <Link href="https://www.linkedin.com" aria-label="LinkedIn">
+            <Link href="https://www.linkedin.com/company/rackvisor/" aria-label="Rackvisor on LinkedIn">
               <BadgeCheck size={18} />
             </Link>
             <Link href="https://x.com" aria-label="X">
@@ -149,6 +162,7 @@ export function Footer() {
         <FooterColumn
           title="Company"
           links={[
+            { label: "Funding announcement", href: "/news/rackvisor-550k-tiphub-funding" },
             { label: "Pricing", href: "/pricing" },
             { label: "About", href: "/company" },
             { label: "Contact", href: "/contact" },
@@ -173,6 +187,24 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+export function FundingAnnouncement() {
+  return (
+    <aside className="funding-announcement" aria-label="Funding announcement">
+      <Link href="/news/rackvisor-550k-tiphub-funding" className="funding-announcement-card">
+        <span className="funding-label">Company news</span>
+        <strong>Rackvisor announces $550K in funding from TipHub</strong>
+        <span className="funding-date">
+          <CalendarDays size={16} aria-hidden="true" />
+          28 November 2025
+        </span>
+        <span className="funding-link">
+          Read announcement <ArrowRight size={17} aria-hidden="true" />
+        </span>
+      </Link>
+    </aside>
   );
 }
 

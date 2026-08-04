@@ -4,6 +4,7 @@ import {
   EntranceHero,
   FAQSection,
   FeatureGrid,
+  FundingAnnouncement,
   Hero,
   HeroSpotlight,
   PageShell,
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <PageShell>
       <EntranceHero />
+      <FundingAnnouncement />
       <HeroSpotlight />
       <Hero />
       <TrustedBy />

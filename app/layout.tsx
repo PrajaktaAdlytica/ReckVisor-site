@@ -28,6 +28,7 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.rackvisor.com"),
   title: "ReckVisor | AI Infrastructure Data Center Ops",
   description:
     "ReckVisor unifies inventory, incidents, capacity, racks, power, cooling, and customers for GPU cloud, AI lab, colocation, and enterprise infrastructure teams.",
@@ -41,6 +42,11 @@ export const metadata: Metadata = {
       "Inventory, incidents, and capacity for high-density GPU data centers.",
     siteName: "ReckVisor",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ReckVisor | AI Infrastructure Data Center Ops",
+    description: "Inventory, incidents, and capacity for high-density GPU data centers.",
   },
 };
 
