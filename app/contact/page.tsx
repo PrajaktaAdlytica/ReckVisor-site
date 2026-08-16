@@ -23,7 +23,8 @@ export default function ContactPage() {
             </article>
             <article>
               <strong>Company</strong>
-              <span>ReckVisor sp. z o.o., Warsaw, Poland</span>
+              <span>3823 Church Place, Athens, ATT 10557, Greece</span>
+              <a href="tel:+12628751631">262 875 1631</a>
             </article>
           </div>
         </div>

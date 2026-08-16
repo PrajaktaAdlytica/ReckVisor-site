@@ -172,8 +172,9 @@ export function Footer() {
         />
         <div className="footer-contact">
           <h3>Contact</h3>
-          <p>ReckVisor sp. z o.o.</p>
-          <p>Prosta 20, 00-850 Warsaw, Poland</p>
+          <p>3823 Church Place</p>
+          <p>Athens, ATT 10557, Greece</p>
+          <Link href="tel:+12628751631">262 875 1631</Link>
           <Link href="mailto:hello@reckvisor.com">hello@reckvisor.com</Link>
           <Link href="mailto:sales@reckvisor.com">sales@reckvisor.com</Link>
         </div>
