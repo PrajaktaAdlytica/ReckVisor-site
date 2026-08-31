@@ -40,11 +40,11 @@ type ProductKey = keyof typeof productDetails;
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link className="logo" href="/" aria-label="ReckVisor home">
+    <Link className="logo" href="/" aria-label="Rackvisor home">
       <span className="logo-mark" aria-hidden="true">
         <img src="/reckvisor-mark.svg" alt="" />
       </span>
-      {!compact && <span className="logo-word">ReckVisor</span>}
+      {!compact && <span className="logo-word">Rackvisor</span>}
     </Link>
   );
 }
@@ -175,12 +175,12 @@ export function Footer() {
           <p>PO Box 34032</p>
           <p>Truckee, CA 96160, USA</p>
           <Link href="tel:+15305874181">530 587 4181</Link>
-          <Link href="mailto:hello@reckvisor.com">hello@reckvisor.com</Link>
-          <Link href="mailto:sales@reckvisor.com">sales@reckvisor.com</Link>
+          <Link href="mailto:hello@rackvisor.com">hello@rackvisor.com</Link>
+          <Link href="mailto:sales@rackvisor.com">sales@rackvisor.com</Link>
         </div>
       </div>
       <div className="footer-bottom">
-        <span>(c) 2025 ReckVisor. All rights reserved.</span>
+        <span>(c) 2025 Rackvisor. All rights reserved.</span>
         <div>
           <Link href="/privacy">Privacy</Link>
           <Link href="/security">Security</Link>
@@ -247,7 +247,7 @@ export function PageShell({
 
 export function EntranceHero() {
   return (
-    <section className="entrance-hero" aria-label="ReckVisor entrance">
+    <section className="entrance-hero" aria-label="Rackvisor entrance">
       <video
         className="entrance-video"
         src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260315_073750_51473149-4350-4920-ae24-c8214286f323.mp4"
@@ -264,7 +264,7 @@ export function EntranceHero() {
           <nav className="entrance-nav" aria-label="Entrance navigation">
             <Link className="entrance-brand" href="/">
               <img src="/reckvisor-mark.svg" alt="" />
-              <span>reckvisor</span>
+              <span>rackvisor</span>
             </Link>
             <Link className="entrance-menu liquid-glass" href="/#platform">
               Menu <Menu size={16} />
@@ -296,14 +296,14 @@ export function EntranceHero() {
             </p>
             <div>
               <i />
-              <strong>RECKVISOR AI OPS</strong>
+              <strong>RACKVISOR AI OPS</strong>
               <i />
             </div>
           </div>
         </div>
       </div>
 
-      <aside className="entrance-right" aria-label="ReckVisor operating system preview">
+      <aside className="entrance-right" aria-label="Rackvisor operating system preview">
         <div className="entrance-right-top">
           <div className="entrance-social liquid-glass">
             <Link href="https://x.com" aria-label="X">
@@ -368,7 +368,7 @@ export function HeroSpotlight() {
   ];
 
   return (
-    <section className="hero-spotlight" aria-label="ReckVisor platform introduction">
+    <section className="hero-spotlight" aria-label="Rackvisor platform introduction">
       <div className="spotlight-grid" aria-hidden="true">
         {Array.from({ length: 64 }).map((_, index) => (
           <span
@@ -380,7 +380,7 @@ export function HeroSpotlight() {
         ))}
       </div>
       <div className="spotlight-copy">
-        <p className="eyebrow">ReckVisor command layer</p>
+        <p className="eyebrow">Rackvisor command layer</p>
         <h1>AI data center operations, visible from rack to revenue.</h1>
         <p className="hero-lede">
           A premium operating system for teams running GPU clouds, AI labs, colocation
@@ -447,7 +447,7 @@ export function HeroSpotlight() {
           ))}
         </div>
       </div>
-      <div className="spotlight-strip" aria-label="Core ReckVisor modules">
+      <div className="spotlight-strip" aria-label="Core Rackvisor modules">
         <span>Inventory source of truth</span>
         <span>Incident blast radius</span>
         <span>Capacity planning</span>
@@ -464,7 +464,7 @@ export function Hero() {
         <p className="eyebrow">AI infrastructure data center ops</p>
         <h1>Run GPU data centers from the rack up.</h1>
         <p className="hero-lede">
-          ReckVisor unifies inventory, incidents, capacity, customers, power, and cooling
+          Rackvisor unifies inventory, incidents, capacity, customers, power, and cooling
           for infrastructure teams operating high-density AI environments.
         </p>
         <div className="hero-proof">
@@ -479,7 +479,7 @@ export function Hero() {
 
 export function OperationsVisual() {
   return (
-    <div className="ops-visual" aria-label="ReckVisor operations dashboard preview">
+    <div className="ops-visual" aria-label="Rackvisor operations dashboard preview">
       <div className="ops-topline">
         <div>
           <span className="dot" />
@@ -546,7 +546,7 @@ export function ProductOverview() {
         <p className="eyebrow">One model for the physical AI stack</p>
         <h2>Inventory, incidents, and capacity finally share the same truth.</h2>
         <p>
-          ReckVisor connects the operational surfaces that GPU infrastructure teams usually
+          Rackvisor connects the operational surfaces that GPU infrastructure teams usually
           manage in separate tools: racks, power, cooling, assets, customers, failures, and
           expansion plans.
         </p>
@@ -569,7 +569,7 @@ export function ProductOverview() {
               </div>
               <div className="product-card-body">
                 <Icon size={22} />
-                <h3>ReckVisor {product.name}</h3>
+                  <h3>Rackvisor {product.name}</h3>
                 <p>{product.description}</p>
               </div>
               <span className="product-card-link">
@@ -618,7 +618,7 @@ export function WorkflowSection() {
         <p className="eyebrow">From alert to customer impact</p>
         <h2>When a rack heats up, the platform already knows what is at stake.</h2>
         <p>
-          ReckVisor brings physical context into the incident timeline: which rack,
+          Rackvisor brings physical context into the incident timeline: which rack,
           which circuit, which cooling zone, which customer, which capacity plan.
         </p>
         <div className="icon-row">
@@ -747,7 +747,7 @@ export function AboutSection() {
         <h2>Built in the USA for the next generation of global AI infrastructure.</h2>
       </div>
       <p>
-        ReckVisor exists because AI infrastructure has become too physical, too dense,
+        Rackvisor exists because AI infrastructure has become too physical, too dense,
         and too customer-critical to run from disconnected exports. Our product brings
         data center operations, facilities, SRE, and commercial teams into one operating
         language.
@@ -780,7 +780,7 @@ export function CTASection() {
     <section className="cta-section">
       <div>
         <p className="eyebrow">Contact sales</p>
-        <h2>Show ReckVisor the racks, sites, and workflows you need to bring under control.</h2>
+        <h2>Show Rackvisor the racks, sites, and workflows you need to bring under control.</h2>
       </div>
       <Link className="button" href="/contact">
         Contact sales <ArrowRight size={18} />
@@ -843,7 +843,7 @@ export function ProductPage({ productKey }: { productKey: ProductKey }) {
                 </div>
                 <div className="related-product-copy">
                   <SiblingIcon size={28} strokeWidth={1.7} />
-                  <h3>ReckVisor {item.name}</h3>
+                  <h3>Rackvisor {item.name}</h3>
                   <p>{item.description}</p>
                 </div>
                 <span className="related-product-arrow" aria-hidden="true">
@@ -907,7 +907,7 @@ export function DemoForm() {
         </select>
       </label>
       <label>
-        What should ReckVisor help with?
+        What should Rackvisor help with?
         <textarea name="message" placeholder="Racks, power, cooling, incidents, capacity, customers..." />
       </label>
       <button className="button" type="submit">
@@ -921,7 +921,7 @@ export function SignInPanel() {
   return (
     <div className="signin-panel">
       <Logo />
-      <h1>Sign in to ReckVisor</h1>
+      <h1>Sign in to Rackvisor</h1>
       <p>Access your AI infrastructure operations workspace.</p>
       <form className="demo-form">
         <label>

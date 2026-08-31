@@ -1,9 +1,9 @@
 import { AboutSection, CTASection, PageShell } from "../components";
 
 export const metadata = {
-  title: "Company | ReckVisor",
+  title: "Company | Rackvisor",
   description:
-    "ReckVisor is a USA-based AI infrastructure data center ops startup.",
+    "Rackvisor is a USA-based AI infrastructure data center ops startup.",
 };
 
 export default function CompanyPage() {
@@ -14,7 +14,7 @@ export default function CompanyPage() {
         <h1>We are building the operating layer for AI data centers.</h1>
         <p>
           GPU infrastructure is now physical, financial, and customer-critical.
-          ReckVisor gives the teams behind it a precise shared system of record.
+          Rackvisor gives the teams behind it a precise shared system of record.
         </p>
       </section>
       <AboutSection />
@@ -29,7 +29,7 @@ export default function CompanyPage() {
         <article>
           <h2>Origin</h2>
           <p>
-            ReckVisor is based in the USA and built for global operators that care
+            Rackvisor is based in the USA and built for global operators that care
             about reliability, auditability, energy awareness, and trust.
           </p>
         </article>

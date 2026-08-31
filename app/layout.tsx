@@ -29,23 +29,23 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rackvisor.com"),
-  title: "ReckVisor | AI Infrastructure Data Center Ops",
+  title: "Rackvisor | AI Infrastructure Data Center Ops",
   description:
-    "ReckVisor unifies inventory, incidents, capacity, racks, power, cooling, and customers for GPU cloud, AI lab, colocation, and enterprise infrastructure teams.",
+    "Rackvisor unifies inventory, incidents, capacity, racks, power, cooling, and customers for GPU cloud, AI lab, colocation, and enterprise infrastructure teams.",
   icons: {
     icon: "/favicon-reckvisor-v2.svg",
     shortcut: "/favicon-reckvisor-v2.svg",
   },
   openGraph: {
-    title: "ReckVisor | AI Infrastructure Data Center Ops",
+    title: "Rackvisor | AI Infrastructure Data Center Ops",
     description:
       "Inventory, incidents, and capacity for high-density GPU data centers.",
-    siteName: "ReckVisor",
+    siteName: "Rackvisor",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ReckVisor | AI Infrastructure Data Center Ops",
+    title: "Rackvisor | AI Infrastructure Data Center Ops",
     description: "Inventory, incidents, and capacity for high-density GPU data centers.",
   },
 };

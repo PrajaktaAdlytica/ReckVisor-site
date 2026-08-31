@@ -1,8 +1,8 @@
 import { SignInPanel } from "../components";
 
 export const metadata = {
-  title: "Sign In | ReckVisor",
-  description: "Sign in to ReckVisor.",
+  title: "Sign In | Rackvisor",
+  description: "Sign in to Rackvisor.",
 };
 
 export default function SignInPage() {

@@ -1,9 +1,9 @@
 import { DemoForm, PageShell, ProductVisual } from "../components";
 
 export const metadata = {
-  title: "Contact Sales | ReckVisor",
+  title: "Contact Sales | Rackvisor",
   description:
-    "Contact ReckVisor about GPU cloud, AI lab, colocation, or enterprise infrastructure operations.",
+    "Contact Rackvisor about GPU cloud, AI lab, colocation, or enterprise infrastructure operations.",
 };
 
 export default function DemoPage() {
@@ -15,7 +15,7 @@ export default function DemoPage() {
           <h1>Bring your AI data center operating model into one room.</h1>
           <p>
             We will walk through your inventory, incident, and capacity workflows
-            and show where ReckVisor can replace disconnected tools.
+            and show where Rackvisor can replace disconnected tools.
           </p>
           <ProductVisual productKey="capacity" />
         </div>

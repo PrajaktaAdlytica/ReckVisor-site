@@ -1,8 +1,8 @@
 import { CTASection, DemoForm, PageShell } from "../components";
 
 export const metadata = {
-  title: "Contact | ReckVisor",
-  description: "Contact ReckVisor for AI infrastructure data center operations software.",
+  title: "Contact | Rackvisor",
+  description: "Contact Rackvisor for AI infrastructure data center operations software.",
 };
 
 export default function ContactPage() {
@@ -14,12 +14,12 @@ export default function ContactPage() {
           <h1>Talk to the team building AI infrastructure data center ops.</h1>
           <p>
             Send us your rack count, sites, current tooling, and the operational
-            problem you want ReckVisor to solve first.
+            problem you want Rackvisor to solve first.
           </p>
           <div className="contact-cards">
             <article>
               <strong>Sales</strong>
-              <a href="mailto:sales@reckvisor.com">sales@reckvisor.com</a>
+              <a href="mailto:sales@rackvisor.com">sales@rackvisor.com</a>
             </article>
             <article>
               <strong>Company</strong>

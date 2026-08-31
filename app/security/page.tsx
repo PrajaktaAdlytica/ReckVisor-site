@@ -1,7 +1,7 @@
 import { PageShell } from "../components";
 
 export const metadata = {
-  title: "Security | ReckVisor",
+  title: "Security | Rackvisor",
 };
 
 export default function SecurityPage() {
@@ -11,7 +11,7 @@ export default function SecurityPage() {
         <p className="eyebrow">Security</p>
         <h1>Controls for operationally sensitive infrastructure data.</h1>
         <p>
-          ReckVisor supports security reviews with SSO-ready architecture,
+          Rackvisor supports security reviews with SSO-ready architecture,
           role-aware workflows, audit trails, and data minimization practices.
         </p>
       </section>

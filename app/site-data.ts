@@ -73,7 +73,7 @@ export const solutions = [
 
 export const productDetails = {
   inventory: {
-    eyebrow: "ReckVisor Inventory",
+    eyebrow: "Rackvisor Inventory",
     title: "A live inventory model for GPU data centers.",
     summary:
       "Replace stale spreadsheets and disconnected diagrams with one queryable map of racks, servers, GPUs, PDUs, circuits, cooling zones, owners, and customers.",
@@ -95,7 +95,7 @@ export const productDetails = {
     ],
   },
   incidents: {
-    eyebrow: "ReckVisor Incidents",
+    eyebrow: "Rackvisor Incidents",
     title: "Infrastructure incidents with physical context.",
     summary:
       "Give DC ops, SRE, facilities, and customer teams one incident workspace that understands rack location, power path, thermal risk, and customer blast radius.",
@@ -117,7 +117,7 @@ export const productDetails = {
     ],
   },
   capacity: {
-    eyebrow: "ReckVisor Capacity",
+    eyebrow: "Rackvisor Capacity",
     title: "Capacity planning for high-density AI infrastructure.",
     summary:
       "Model rack fit, power envelope, thermal margin, and customer demand before GPU deployments turn into operational surprises.",
@@ -189,7 +189,7 @@ export const trustNames = [
 export const testimonials = [
   {
     quote:
-      "ReckVisor is the first product that speaks both languages: the rack room and the customer room. It changed how we run capacity reviews.",
+      "Rackvisor is the first product that speaks both languages: the rack room and the customer room. It changed how we run capacity reviews.",
     name: "Marta Nowak",
     role: "Head of Infrastructure Operations, USA GPU Cloud",
   },
@@ -252,20 +252,20 @@ export const pricingPlans = [
 
 export const faqs = [
   [
-    "Is ReckVisor a DCIM replacement?",
-    "ReckVisor can replace spreadsheet-led DCIM workflows, but it can also sit beside existing DCIM, observability, and ticketing systems as the AI infrastructure operations layer.",
+    "Is Rackvisor a DCIM replacement?",
+    "Rackvisor can replace spreadsheet-led DCIM workflows, but it can also sit beside existing DCIM, observability, and ticketing systems as the AI infrastructure operations layer.",
   ],
   [
     "Is this only for GPU cloud providers?",
     "No. GPU clouds are the sharpest use case, but the platform also fits AI labs, colocation teams, HPC sites, and enterprise teams running high-density infrastructure.",
   ],
   [
-    "Does ReckVisor manage customer impact?",
+    "Does Rackvisor manage customer impact?",
     "Yes. Assets, racks, incidents, and capacity plans can be tied to customers, internal teams, clusters, and services so operations can communicate impact quickly.",
   ],
   [
-    "Where is ReckVisor based?",
-    "ReckVisor is a USA-based product startup built for infrastructure teams operating in demanding global data center environments.",
+    "Where is Rackvisor based?",
+    "Rackvisor is a USA-based product startup built for infrastructure teams operating in demanding global data center environments.",
   ],
 ];
 

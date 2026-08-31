@@ -20,7 +20,7 @@ export async function generateMetadata({
 
   const product = productDetails[slug as ProductSlug];
   return {
-    title: `${product.eyebrow} | ReckVisor`,
+    title: `${product.eyebrow} | Rackvisor`,
     description: product.summary,
   };
 }
