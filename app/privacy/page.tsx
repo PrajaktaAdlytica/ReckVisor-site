@@ -11,8 +11,8 @@ export default function PrivacyPage() {
         <p className="eyebrow">Privacy</p>
         <h1>Privacy for infrastructure teams that need trust by default.</h1>
         <p>
-          ReckVisor is designed for EU-oriented infrastructure operators with
-          clear data handling, access controls, and audit-ready workflows.
+          ReckVisor is designed for USA-based and global infrastructure operators
+          with clear data handling, access controls, and audit-ready workflows.
         </p>
       </section>
     </PageShell>

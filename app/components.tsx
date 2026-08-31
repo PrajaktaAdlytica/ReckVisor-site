@@ -172,9 +172,9 @@ export function Footer() {
         />
         <div className="footer-contact">
           <h3>Contact</h3>
-          <p>3823 Church Place</p>
-          <p>Athens, ATT 10557, Greece</p>
-          <Link href="tel:+12628751631">262 875 1631</Link>
+          <p>PO Box 34032</p>
+          <p>Truckee, CA 96160, USA</p>
+          <Link href="tel:+15305874181">530 587 4181</Link>
           <Link href="mailto:hello@reckvisor.com">hello@reckvisor.com</Link>
           <Link href="mailto:sales@reckvisor.com">sales@reckvisor.com</Link>
         </div>

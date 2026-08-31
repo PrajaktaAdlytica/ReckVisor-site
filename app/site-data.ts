@@ -191,7 +191,7 @@ export const testimonials = [
     quote:
       "ReckVisor is the first product that speaks both languages: the rack room and the customer room. It changed how we run capacity reviews.",
     name: "Marta Nowak",
-    role: "Head of Infrastructure Operations, EU GPU Cloud",
+    role: "Head of Infrastructure Operations, USA GPU Cloud",
   },
   {
     quote:
@@ -231,7 +231,7 @@ export const timeline = [
 export const pricingPlans = [
   {
     name: "Launch",
-    price: "From EUR 2,400/mo",
+    price: "From USD 2,400/mo",
     body: "For emerging GPU cloud and lab teams standardizing inventory and incident workflows.",
     items: ["Up to 300 racks", "Inventory and Incidents", "Email support", "Quarterly capacity review"],
   },

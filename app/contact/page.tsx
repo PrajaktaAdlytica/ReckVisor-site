@@ -23,8 +23,8 @@ export default function ContactPage() {
             </article>
             <article>
               <strong>Company</strong>
-              <span>3823 Church Place, Athens, ATT 10557, Greece</span>
-              <a href="tel:+12628751631">262 875 1631</a>
+              <span>PO Box 34032, Truckee, CA 96160, USA</span>
+              <a href="tel:+15305874181">530 587 4181</a>
             </article>
           </div>
         </div>
