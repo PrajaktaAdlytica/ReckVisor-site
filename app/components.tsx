@@ -42,7 +42,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <Link className="logo" href="/" aria-label="Rackvisor home">
       <span className="logo-mark" aria-hidden="true">
-        <img src="/reckvisor-mark.svg" alt="" />
+        <img src="/rackvisor-mark.svg" alt="" />
       </span>
       {!compact && <span className="logo-word">Rackvisor</span>}
     </Link>
@@ -263,7 +263,7 @@ export function EntranceHero() {
         <div className="entrance-content">
           <nav className="entrance-nav" aria-label="Entrance navigation">
             <Link className="entrance-brand" href="/">
-              <img src="/reckvisor-mark.svg" alt="" />
+              <img src="/rackvisor-mark.svg" alt="" />
               <span>rackvisor</span>
             </Link>
             <Link className="entrance-menu liquid-glass" href="/#platform">
@@ -272,7 +272,7 @@ export function EntranceHero() {
           </nav>
 
           <div className="entrance-center">
-            <img className="entrance-hero-logo" src="/reckvisor-mark.svg" alt="" />
+            <img className="entrance-hero-logo" src="/rackvisor-mark.svg" alt="" />
             <h1>
               Run GPU data centers <em>from the rack up</em>
             </h1>
@@ -345,7 +345,7 @@ export function EntranceHero() {
             </article>
           </div>
           <article className="entrance-bottom-card liquid-glass">
-            <img src="/reckvisor-illustrations/capacity.svg" alt="" />
+            <img src="/rackvisor-illustrations/capacity.svg" alt="" />
             <div>
               <h3>Advanced rack sculpting</h3>
               <p>Plan GPU density before heat, power, or contract risk appears.</p>
@@ -564,7 +564,7 @@ export function ProductOverview() {
                     ))}
                   </div>
                 ) : (
-                  <img src={`/reckvisor-illustrations/${product.slug}.svg`} alt="" />
+                  <img src={`/rackvisor-illustrations/${product.slug}.svg`} alt="" />
                 )}
               </div>
               <div className="product-card-body">
@@ -839,7 +839,7 @@ export function ProductPage({ productKey }: { productKey: ProductKey }) {
             return (
               <Link className="product-card related-product-card" href={item.href} key={item.slug}>
                 <div className="related-product-visual" aria-hidden="true">
-                  <img src={`/reckvisor-illustrations/${item.slug}.svg`} alt="" />
+                  <img src={`/rackvisor-illustrations/${item.slug}.svg`} alt="" />
                 </div>
                 <div className="related-product-copy">
                   <SiblingIcon size={28} strokeWidth={1.7} />

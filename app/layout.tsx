@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   description:
     "Rackvisor unifies inventory, incidents, capacity, racks, power, cooling, and customers for GPU cloud, AI lab, colocation, and enterprise infrastructure teams.",
   icons: {
-    icon: "/favicon-reckvisor-v2.svg",
-    shortcut: "/favicon-reckvisor-v2.svg",
+    icon: "/favicon-rackvisor.svg",
+    shortcut: "/favicon-rackvisor.svg",
   },
   openGraph: {
     title: "Rackvisor | AI Infrastructure Data Center Ops",
