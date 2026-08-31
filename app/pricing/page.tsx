@@ -3,7 +3,7 @@ import { CTASection, PageShell, PricingSection } from "../components";
 export const metadata = {
   title: "Pricing | ReckVisor",
   description:
-    "Demo-led pricing for ReckVisor Inventory, Incidents, and Capacity across GPU cloud, AI lab, colocation, and enterprise infrastructure teams.",
+    "Pricing for ReckVisor Inventory, Incidents, and Capacity across GPU cloud, AI lab, colocation, and enterprise infrastructure teams.",
 };
 
 export default function PricingPage() {

@@ -65,7 +65,7 @@ export function Navbar() {
             <Link href="/company">Company</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/sign-in">Sign in</Link>
-            <Link className="button button-small" href="/demo">Request demo</Link>
+            <Link className="button button-small" href="/contact">Contact sales</Link>
           </div>
         </details>
         <div className="nav-links">
@@ -117,8 +117,8 @@ export function Navbar() {
           <Link className="text-link" href="/sign-in">
             Sign in
           </Link>
-          <Link className="button button-small" href="/demo">
-            Demo
+          <Link className="button button-small" href="/contact">
+            Contact sales
           </Link>
         </div>
       </nav>
@@ -166,7 +166,7 @@ export function Footer() {
             { label: "Pricing", href: "/pricing" },
             { label: "About", href: "/company" },
             { label: "Contact", href: "/contact" },
-            { label: "Request demo", href: "/demo" },
+            { label: "Contact sales", href: "/contact" },
             { label: "Sign in", href: "/sign-in" },
           ]}
         />
@@ -276,8 +276,8 @@ export function EntranceHero() {
             <h1>
               Run GPU data centers <em>from the rack up</em>
             </h1>
-            <Link className="entrance-cta liquid-glass-strong" href="/demo">
-              Request demo
+            <Link className="entrance-cta liquid-glass-strong" href="/contact">
+              Contact sales
               <span>
                 <Download size={16} />
               </span>
@@ -388,8 +388,8 @@ export function HeroSpotlight() {
           and capacity constraints.
         </p>
         <div className="hero-actions">
-          <Link className="button" href="/demo">
-            Request demo <ArrowRight size={18} />
+          <Link className="button" href="/contact">
+            Contact sales <ArrowRight size={18} />
           </Link>
           <Link className="button button-ghost" href="/#platform">
             Explore platform
@@ -400,7 +400,7 @@ export function HeroSpotlight() {
         <div className="console-header">
           <div>
             <span className="dot" />
-            EU GPU estate live
+            USA GPU estate live
           </div>
           <strong>03 sites / 418 racks</strong>
         </div>
@@ -469,7 +469,7 @@ export function Hero() {
         </p>
         <div className="hero-proof">
           <Shield size={18} />
-          <span>Built from Poland for EU-grade reliability, auditability, and infrastructure rigor.</span>
+          <span>Built for USA-grade reliability, auditability, and infrastructure rigor.</span>
         </div>
       </div>
       <OperationsVisual />
@@ -485,7 +485,7 @@ export function OperationsVisual() {
           <span className="dot" />
           Live operations
         </div>
-        <strong>Warsaw DC-1</strong>
+        <strong>USA DC-1</strong>
       </div>
       <div className="ops-grid">
         {stats.map((item, index) => (
@@ -712,7 +712,7 @@ export function PricingSection({ full = false }: { full?: boolean }) {
         <p className="eyebrow">Pricing</p>
         <h2>Start with the operating layer your infrastructure needs now.</h2>
         <p>
-          Plans are demo-led because rack counts, sites, integrations, and operational
+          Plans are tailored because rack counts, sites, integrations, and operational
           maturity vary across GPU clouds, colocation providers, and AI labs.
         </p>
       </div>
@@ -729,7 +729,7 @@ export function PricingSection({ full = false }: { full?: boolean }) {
                 </li>
               ))}
             </ul>
-            <Link className={plan.featured ? "button" : "button button-ghost"} href="/demo">
+            <Link className={plan.featured ? "button" : "button button-ghost"} href="/contact">
               Talk to sales
             </Link>
           </article>
@@ -744,7 +744,7 @@ export function AboutSection() {
     <section className="section about-section">
       <div>
         <p className="eyebrow">Company</p>
-        <h2>Born in Poland for the next generation of European AI infrastructure.</h2>
+        <h2>Built in the USA for the next generation of global AI infrastructure.</h2>
       </div>
       <p>
         ReckVisor exists because AI infrastructure has become too physical, too dense,
@@ -779,11 +779,11 @@ export function CTASection() {
   return (
     <section className="cta-section">
       <div>
-        <p className="eyebrow">Request demo</p>
+        <p className="eyebrow">Contact sales</p>
         <h2>Show ReckVisor the racks, sites, and workflows you need to bring under control.</h2>
       </div>
-      <Link className="button" href="/demo">
-        Book infrastructure review <ArrowRight size={18} />
+      <Link className="button" href="/contact">
+        Contact sales <ArrowRight size={18} />
       </Link>
     </section>
   );
@@ -801,8 +801,8 @@ export function ProductPage({ productKey }: { productKey: ProductKey }) {
           <h1>{product.title}</h1>
           <p>{product.summary}</p>
           <div className="hero-actions">
-            <Link className="button" href="/demo">
-              Request demo <ArrowRight size={18} />
+            <Link className="button" href="/contact">
+              Contact sales <ArrowRight size={18} />
             </Link>
             <Link className="button button-ghost" href="/#platform">
               View platform
@@ -892,7 +892,7 @@ export function DemoForm() {
       </label>
       <label>
         Company
-        <input name="company" type="text" placeholder="GPU Cloud Europe" />
+        <input name="company" type="text" placeholder="GPU Cloud USA" />
       </label>
       <label>
         Infrastructure type
@@ -936,8 +936,8 @@ export function SignInPanel() {
           Sign in
         </button>
       </form>
-      <Link href="/demo">
-        Need access? Request a workspace <ArrowRight size={16} />
+      <Link href="/contact">
+        Need access? Contact sales <ArrowRight size={16} />
       </Link>
     </div>
   );
@@ -945,7 +945,7 @@ export function SignInPanel() {
 
 export function VideoButton() {
   return (
-    <Link className="video-button" href="/demo">
+    <Link className="video-button" href="/contact">
       <Play size={16} /> Watch product walkthrough
     </Link>
   );

@@ -1,9 +1,9 @@
 import { DemoForm, PageShell, ProductVisual } from "../components";
 
 export const metadata = {
-  title: "Request Demo | ReckVisor",
+  title: "Contact Sales | ReckVisor",
   description:
-    "Request a ReckVisor demo for GPU cloud, AI lab, colocation, or enterprise infrastructure operations.",
+    "Contact ReckVisor about GPU cloud, AI lab, colocation, or enterprise infrastructure operations.",
 };
 
 export default function DemoPage() {
@@ -11,7 +11,7 @@ export default function DemoPage() {
     <PageShell>
       <section className="subhero demo-layout">
         <div>
-          <p className="eyebrow">Request demo</p>
+          <p className="eyebrow">Contact sales</p>
           <h1>Bring your AI data center operating model into one room.</h1>
           <p>
             We will walk through your inventory, incident, and capacity workflows

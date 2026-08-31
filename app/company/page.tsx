@@ -3,7 +3,7 @@ import { AboutSection, CTASection, PageShell } from "../components";
 export const metadata = {
   title: "Company | ReckVisor",
   description:
-    "ReckVisor is a Poland and EU-based AI infrastructure data center ops startup.",
+    "ReckVisor is a USA-based AI infrastructure data center ops startup.",
 };
 
 export default function CompanyPage() {
@@ -29,8 +29,8 @@ export default function CompanyPage() {
         <article>
           <h2>Origin</h2>
           <p>
-            ReckVisor is based in Warsaw, Poland, and built for European operators
-            that care about reliability, auditability, energy awareness, and trust.
+            ReckVisor is based in the USA and built for global operators that care
+            about reliability, auditability, energy awareness, and trust.
           </p>
         </article>
         <article>

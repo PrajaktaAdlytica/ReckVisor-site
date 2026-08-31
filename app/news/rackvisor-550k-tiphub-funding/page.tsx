@@ -49,7 +49,7 @@ export default function FundingAnnouncementPage() {
           <div className="announcement-meta">
             <time dateTime="2025-11-28">28 November 2025</time>
             <span aria-hidden="true">/</span>
-            <span>Warsaw, Poland</span>
+            <span>USA</span>
           </div>
           <p className="announcement-intro">
             Rackvisor announced $550K in funding from TipHub on 28 November 2025.
@@ -81,7 +81,7 @@ export default function FundingAnnouncementPage() {
             <p>
               The next phase is focused on strengthening the shared operational model across racks,
               assets, circuits, power, cooling, failures, capacity plans, and customer obligations,
-              while continuing to build the company deliberately from Poland for European and global
+              while continuing to build the company deliberately in the USA for global
               infrastructure teams.
             </p>
           </section>
@@ -118,8 +118,8 @@ export default function FundingAnnouncementPage() {
         </div>
         <div className="announcement-cta-actions">
           <Link className="button button-ghost" href="/#platform">Explore platform</Link>
-          <Link className="button" href="/demo">
-            Request demo <ArrowRight size={18} aria-hidden="true" />
+          <Link className="button" href="/contact">
+            Contact sales <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>

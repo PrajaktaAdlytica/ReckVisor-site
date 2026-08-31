@@ -132,7 +132,7 @@ export const productDetails = {
     ],
     visualTitle: "Capacity scenario",
     visualRows: [
-      ["Warsaw DC-1", "78% power", "64 racks open", "Good"],
+      ["USA DC-1", "78% power", "64 racks open", "Good"],
       ["Frankfurt POP", "91% cooling", "12 racks open", "Tight"],
       ["Paris cage", "53% power", "28 racks open", "Good"],
       ["London edge", "96% power", "4 racks open", "Hold"],
@@ -211,7 +211,7 @@ export const stats = [
   { value: "3", label: "core modules for AI data center ops" },
   { value: "A/B", label: "power path and rack dependency tracking" },
   { value: "24/7", label: "incident context for operations teams" },
-  { value: "EU", label: "built from Poland for European infrastructure teams" },
+  { value: "USA", label: "built for USA and global infrastructure teams" },
 ];
 
 export const platformRows = [
@@ -265,7 +265,7 @@ export const faqs = [
   ],
   [
     "Where is ReckVisor based?",
-    "ReckVisor is a Poland and EU-based product startup built for infrastructure teams operating in demanding European and global data center environments.",
+    "ReckVisor is a USA-based product startup built for infrastructure teams operating in demanding global data center environments.",
   ],
 ];
 
